@@ -57,6 +57,8 @@ def mark_used(item, day):
 def mandi_post(cfg, day):
     data = sources.fetch_mandi(cfg["mandi_url"], day, cfg["mandi_max_age_days"])
     rows = sorted(data["rows"], key=lambda r: (CROP_PRIORITY.index(r[0]) if r[0] in CROP_PRIORITY else 99))
+    if len(rows) < cfg.get("mandi_min_rows", 4):
+        return None  # too few fresh rates to be worth a post
     table = []
     for crop, lo, hi, modal, _ in rows[:8]:
         table.append((crop, f"₹{rupees(lo)}" if lo == hi else f"₹{rupees(lo)} – {rupees(hi)}"))
@@ -98,7 +100,11 @@ def pick(cfg, day):
             return bank_post(b, cfg, day), b
     category = cfg["calendar"][WEEKDAY_KEYS[day.weekday()]]
     if category == "mandi":
-        return mandi_post(cfg, day), None
+        post = mandi_post(cfg, day)
+        if post:
+            return post, None
+        print("Too few fresh mandi rates; using the fallback post instead.")
+        category = cfg["fallback_category"]
     if category == "mausam":
         return weather_post(cfg, day), None
     for cat in (category, cfg["fallback_category"]):

@@ -3,16 +3,29 @@
   "handle": "@mera.barwani",
   "mode": "review",
   "timezone_offset_minutes": 330,
-  "location": {"name": "बड़वानी", "lat": 22.03, "lon": 74.90},
+  "location": {
+    "name": "बड़वानी",
+    "lat": 22.03,
+    "lon": 74.9
+  },
   "mandi_url": "https://mkisan.net/en/badwani-mandi-bhav/",
-  "mandi_max_age_days": 2,
+  "mandi_max_age_days": 3,
   "calendar": {
-    "mon": "mandi", "tue": "sehat", "wed": "jagah", "thu": "mausam",
-    "fri": "itihas", "sat": "tyohar", "sun": "quiz"
+    "mon": "mandi",
+    "tue": "sehat",
+    "wed": "jagah",
+    "thu": "mausam",
+    "fri": "itihas",
+    "sat": "tyohar",
+    "sun": "quiz"
   },
   "fallback_category": "jagah",
-  "auto_approve_categories": ["mandi", "mausam"],
+  "auto_approve_categories": [
+    "mandi",
+    "mausam"
+  ],
   "instagram_api_version": "v23.0",
   "claude_model": "claude-opus-5-5",
-  "doctor_signature": "— डॉ. विशाल, MBBS"
+  "doctor_signature": "— डॉ. विशाल, MBBS",
+  "mandi_min_rows": 4
 }
