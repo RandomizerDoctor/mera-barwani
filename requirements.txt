@@ -1,0 +1,4 @@
+anthropic>=1.0
+requests
+beautifulsoup4
+pillow

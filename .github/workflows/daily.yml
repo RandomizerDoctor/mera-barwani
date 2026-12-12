@@ -1,0 +1,47 @@
+name: Barwani Daily
+on:
+  # The daily schedule stays off until you say yes to switching on auto-posting.
+  # To switch it on, remove the # from the three lines below.
+  # schedule:
+  #   - cron: "0 12 * * *"    # 5:30 PM IST: build today's post and open a review issue
+  #   - cron: "30 14 * * *"   # 8:00 PM IST: publish it if approved
+  workflow_dispatch:
+    inputs:
+      command: {description: "preview, prepare or publish", required: true, default: "preview"}
+      date: {description: "YYYY-MM-DD (optional)", required: false, default: ""}
+permissions:
+  contents: write
+  issues: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get install -y fonts-freefont-ttf && pip install -r requirements.txt
+      - name: Pick command
+        id: cmd
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "c=${{ inputs.command }}" >> $GITHUB_OUTPUT;
+          elif [ "${{ github.event.schedule }}" = "0 12 * * *" ]; then echo "c=prepare" >> $GITHUB_OUTPUT;
+          else echo "c=publish" >> $GITHUB_OUTPUT; fi
+      - name: Run engine
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python run.py ${{ steps.cmd.outputs.c }} ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
+      - name: Keep preview images
+        if: steps.cmd.outputs.c == 'preview'
+        uses: actions/upload-artifact@v4
+        with: {name: preview, path: docs/posts, if-no-files-found: ignore}
+      - name: Save the image and bank state
+        if: steps.cmd.outputs.c == 'prepare'
+        run: |
+          git config user.name "barwani-daily-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs bank && git commit -m "Post for $(date -u +%F)" || echo "nothing to commit"
+          git push
