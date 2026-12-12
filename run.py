@@ -74,7 +74,7 @@ def cmd_publish(cfg, day):
     url = f"{os.environ['PUBLIC_BASE_URL'].rstrip('/')}/posts/{day.isoformat()}.jpg"
     if not publish.wait_for_public(url):
         sys.exit(f"Image is not public yet at {url}")
-    media_id = publish.publish_image(os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"], url,
+    media_id = publish.publish_image(os.environ.get("IG_USER_ID"), os.environ["IG_ACCESS_TOKEN"], url,
                                      record["caption"], cfg["instagram_api_version"])
     review.close_with_comment(issue["number"], f"Published to Instagram (media id {media_id}).")
     print(f"Published {day}: {media_id}")

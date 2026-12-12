@@ -6,7 +6,16 @@ import requests
 BASE = "https://graph.instagram.com"
 
 
+def my_user_id(token, version="v23.0"):
+    """Look up the Instagram user id that the token belongs to, so it needs no secret of its own."""
+    r = requests.get(f"{BASE}/{version}/me", timeout=30,
+                     params={"fields": "user_id,username", "access_token": token})
+    r.raise_for_status()
+    return r.json()["user_id"]
+
+
 def publish_image(ig_user_id, token, image_url, caption, version="v23.0"):
+    ig_user_id = ig_user_id or my_user_id(token, version)
     r = requests.post(f"{BASE}/{version}/{ig_user_id}/media", timeout=60,
                       data={"image_url": image_url, "caption": caption, "access_token": token})
     r.raise_for_status()

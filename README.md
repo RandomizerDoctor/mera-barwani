@@ -9,8 +9,8 @@ Builds one Hindi info post a day for the Barwani page and publishes it to Instag
   issue. If not, it skips the day.
 
 ## Where the content comes from
-- **Mandi (Mon) and weather (Thu):** pulled and drawn by code, no AI. Mandi rows older than 2 days
-  are dropped. Weather is Open-Meteo (free, credit shown on the card).
+- **Mandi (Mon) and weather (Thu):** pulled and drawn by code, no AI. Mandi rows older than 3 days
+  are dropped, and with fewer than 4 fresh rates the day uses a bank post instead. Weather is Open-Meteo (free, credit shown on the card).
 - **Health, places, history, festivals, quiz:** from the content bank in `bank/*.json`. Only items
   with `"approved": true` are ever posted. `pin_date` (MM-DD) or `date` (YYYY-MM-DD) pins an item
   to a day, for example Bhima Nayak on 29 December.
@@ -24,17 +24,30 @@ Builds one Hindi info post a day for the Barwani page and publishes it to Instag
 - `auto`: everything posts on its own (bank items are still approved once, up front).
 
 ## One-time setup
-1. Create the Instagram account and switch it to a professional account.
-2. developers.facebook.com: create an app, add the "Instagram API with Instagram Login" product,
-   add your account as a tester, and generate a long-lived token with
-   `instagram_business_basic` and `instagram_business_content_publish`. Note your Instagram user id.
-3. Create a **public** GitHub repo with these files (the images have to be public for Instagram to
-   fetch them; secrets stay hidden). Settings > Pages: deploy from branch `main`, folder `/docs`.
-4. Settings > Secrets and variables > Actions:
-   - secrets `IG_USER_ID`, `IG_ACCESS_TOKEN`, `ANTHROPIC_API_KEY` (optional; plain captions without it)
-   - variable `PUBLIC_BASE_URL` = `https://<github-user>.github.io/<repo>`
-5. Create the labels `post` and `approved` in the repo's Issues tab.
-6. Actions tab > Barwani Daily > Run workflow > `prepare`, to test.
+Done: Instagram account (professional), this repo, the labels `post` and `approved`.
+
+Still to do, about 20 minutes:
+1. **Meta app and token** (developers.facebook.com, signed in with the Facebook account you use):
+   - My Apps > **Create App** > use case **Other** > app type **Business** > name it (for example
+     "mera barwani poster") > Create.
+   - On the app's page, find **Instagram** and click **Set up**.
+   - Left menu: **Instagram > API setup with Instagram login** > **Generate access tokens** >
+     **Add account**, and log in as `mera.barwani`. Meta says the account must be public.
+   - Click **Generate token** next to `mera.barwani`, log in again if asked, and copy the token.
+     It lasts about 60 days.
+2. **Put the token in GitHub:** this repo > Settings > Secrets and variables > Actions >
+   New repository secret, name `IG_ACCESS_TOKEN`, paste the token. Never paste it in chat.
+   (`IG_USER_ID` is optional now: the engine looks it up from the token.)
+3. **Captions (optional, costs money):** for Claude-written captions, make an API key in Anthropic's
+   console and add it the same way as secret `ANTHROPIC_API_KEY`. Without it, posts use plain captions.
+4. **Make the images public:** Settings > General > Change visibility > Public (secrets stay hidden),
+   then Settings > Pages > deploy from branch `main`, folder `/docs`.
+5. **Pages address:** Settings > Secrets and variables > Actions > Variables > New variable,
+   name `PUBLIC_BASE_URL`, value `https://randomizerdoctor.github.io/mera-barwani`.
+6. **Test with no posting:** Actions > Barwani Daily > Run workflow > `prepare`. It opens an issue
+   with the day's card and caption and posts nothing.
+7. **Switch on:** remove the `#` from the three `schedule` lines in `.github/workflows/daily.yml`.
+   From then on, a post goes out at 8 PM only if its issue has the `approved` label.
 
 ## Upkeep
 - The Instagram token lasts about 60 days. Refresh it before then and update the secret.
