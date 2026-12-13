@@ -19,7 +19,7 @@ SYSTEM = (
 
 
 def plain_caption(post):
-    lines = [post["title"]]
+    lines = [post["title"]] + ([post["subtitle"]] if post.get("subtitle") else [])
     if post["layout"] == "table":
         lines += [f"{a}: {b}" for a, b in post["rows"]]
     else:
