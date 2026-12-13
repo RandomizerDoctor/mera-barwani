@@ -31,13 +31,17 @@ Still to do, about 20 minutes:
    - My Apps > **Create App** > use case **Other** > app type **Business** > name it (for example
      "mera barwani poster") > Create.
    - On the app's page, find **Instagram** and click **Set up**.
-   - Left menu: **Instagram > API setup with Instagram login** > **Generate access tokens** >
-     **Add account**, and log in as `mera.barwani`. Meta says the account must be public.
-   - Click **Generate token** next to `mera.barwani`, log in again if asked, and copy the token.
-     It lasts about 60 days.
+   - Left menu: **Instagram > API setup with Unified login** (newer apps no longer get
+     "API setup with Instagram login"). Link a business portfolio when asked, then
+     **Create new configuration** > **Generate access tokens** > **Add account** > `mera.barwani`
+     as Instagram Tester, and accept the invite in Instagram > Settings > Apps and websites >
+     Tester invites. Meta says the account must be public.
+   - Click **Generate token** next to `mera.barwani` and copy it with the copy button. This token
+     starts with `EAA` and never expires.
 2. **Put the token in GitHub:** this repo > Settings > Secrets and variables > Actions >
    New repository secret, name `IG_ACCESS_TOKEN`, paste the token. Never paste it in chat.
-   (`IG_USER_ID` is optional now: the engine looks it up from the token.)
+   Also add secret `IG_USER_ID` = the number under `mera.barwani` on the Meta page
+   (`17841473760035150`). It's required for `EAA` tokens; `IG` tokens can look it up themselves.
 3. **Captions (optional, costs money):** for Claude-written captions, make an API key in Anthropic's
    console and add it the same way as secret `ANTHROPIC_API_KEY`. Without it, posts use plain captions.
 4. **Make the images public:** Settings > General > Change visibility > Public (secrets stay hidden),
@@ -50,7 +54,8 @@ Still to do, about 20 minutes:
    From then on, a post goes out at 8 PM only if its issue has the `approved` label.
 
 ## Upkeep
-- The Instagram token lasts about 60 days. Refresh it before then and update the secret.
+- `EAA` system-user tokens don't expire. If you ever switch to an `IG` token, that one lasts about
+  60 days and needs refreshing.
 - Check that `instagram_api_version` in `config.json` is still a supported Graph API version.
 
 ## Local preview (no posting)

@@ -93,12 +93,10 @@ def main():
         token = os.environ.get("IG_ACCESS_TOKEN")
         if not token:
             sys.exit("IG_ACCESS_TOKEN secret is missing.")
-        r = publish.requests.get(f"{publish.BASE}/{cfg['instagram_api_version']}/me", timeout=30,
-                                 params={"fields": "user_id,username,account_type", "access_token": token})
-        body = r.json()
-        if r.status_code != 200:
-            sys.exit(f"Token check failed: {body.get('error', {}).get('message', body)}")
-        print(f"Token works for @{body.get('username')} (account type: {body.get('account_type')}). Nothing was posted.")
+        ok, msg = publish.check(os.environ.get("IG_USER_ID"), token, cfg["instagram_api_version"])
+        if not ok:
+            sys.exit(msg)
+        print(msg)
         return
     if args.command == "preview":
         record, _ = build(cfg, day)

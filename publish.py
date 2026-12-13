@@ -1,20 +1,60 @@
-"""Instagram API with Instagram Login: create a media container from a public image URL, wait
-until it is ready, then publish it. Docs: Meta developers > Instagram Platform > Content Publishing."""
+"""Publish to Instagram: create a media container from a public image URL, wait until it is
+ready, then publish it. Docs: Meta developers > Instagram Platform > Content Publishing.
+
+Two kinds of token work:
+  - "IG..." tokens (API setup with Instagram login) talk to graph.instagram.com and can look up
+    their own user id.
+  - "EAA..." tokens (API setup with Unified login / Facebook login, including system-user tokens
+    that never expire) talk to graph.facebook.com and need IG_USER_ID set."""
 import time
 import requests
 
-BASE = "https://graph.instagram.com"
+IG_BASE = "https://graph.instagram.com"
+FB_BASE = "https://graph.facebook.com"
+
+
+def clean(token):
+    """Drop spaces and line breaks that come along when a token is pasted."""
+    return "".join((token or "").split())
+
+
+def base_for(token):
+    return IG_BASE if clean(token).startswith("IG") else FB_BASE
 
 
 def my_user_id(token, version="v23.0"):
-    """Look up the Instagram user id that the token belongs to, so it needs no secret of its own."""
-    r = requests.get(f"{BASE}/{version}/me", timeout=30,
-                     params={"fields": "user_id,username", "access_token": token})
+    """Look up the Instagram user id that an IG token belongs to. EAA tokens can't do this."""
+    if base_for(token) == FB_BASE:
+        raise RuntimeError("This token starts with EAA, so set the IG_USER_ID secret "
+                           "(the number shown under mera.barwani on the Meta app page).")
+    r = requests.get(f"{IG_BASE}/{version}/me", timeout=30,
+                     params={"fields": "user_id,username", "access_token": clean(token)})
     r.raise_for_status()
     return r.json()["user_id"]
 
 
+def check(ig_user_id, token, version="v23.0"):
+    """Read-only call that proves the token works. Returns (ok, message)."""
+    token = clean(token)
+    if base_for(token) == IG_BASE:
+        r = requests.get(f"{IG_BASE}/{version}/me", timeout=30,
+                         params={"fields": "user_id,username,account_type", "access_token": token})
+    else:
+        if not ig_user_id:
+            return False, ("Token starts with EAA (Unified/Facebook login), so IG_USER_ID is needed. "
+                           "Add it as a repository secret.")
+        r = requests.get(f"{FB_BASE}/{version}/{ig_user_id}", timeout=30,
+                         params={"fields": "id,username", "access_token": token})
+    body = r.json()
+    if r.status_code != 200:
+        return False, f"Token check failed: {body.get('error', {}).get('message', body)}"
+    kind = "Instagram login" if base_for(token) == IG_BASE else "Unified/Facebook login"
+    return True, f"Token works for @{body.get('username')} ({kind} token). Nothing was posted."
+
+
 def publish_image(ig_user_id, token, image_url, caption, version="v23.0"):
+    token = clean(token)
+    BASE = base_for(token)
     ig_user_id = ig_user_id or my_user_id(token, version)
     r = requests.post(f"{BASE}/{version}/{ig_user_id}/media", timeout=60,
                       data={"image_url": image_url, "caption": caption, "access_token": token})
