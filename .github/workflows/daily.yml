@@ -1,16 +1,24 @@
 name: Barwani Daily
 on:
-  # Switched on 13 Dec 2026 on your yes. To pause, put a # back in front of these three lines.
+  # Weekly batch, switched on 13 Dec 2026. Times below are UTC; IST is 5 h 30 min ahead.
+  # To pause everything, put a # in front of the schedule lines.
   schedule:
-    - cron: "0 12 * * *"    # 5:30 PM IST: build today's post and open a review issue
-    - cron: "30 14 * * *"   # 8:00 PM IST: publish it if approved
+    - cron: "30 11 * * 0"   # Sun 5:00 PM IST: plan next Mon-Sun and open one review issue
+    - cron: "30 2 * * 1,4"  # Mon, Thu 8:00 AM IST: weather card
+    - cron: "0 4 * * *"     # 9:30 AM IST: morning card (places, history, useful info, festivals)
+    - cron: "30 7 * * *"    # 1:00 PM IST: health tip (Mon, Wed, Fri) or quiz (other days)
+    - cron: "0 13 * * *"    # 6:30 PM IST: mandi rates (Mon-Sat) or a Sunday card
   workflow_dispatch:
     inputs:
-      command: {description: "check, preview, prepare or publish", required: true, default: "preview"}
+      command: {description: "check, preview, plan or post (old: prepare, publish)", required: true, default: "preview"}
       date: {description: "YYYY-MM-DD (optional)", required: false, default: ""}
+      slot: {description: "for post: weather, subah, dopahar or shaam", required: false, default: ""}
 permissions:
   contents: write
   issues: write
+concurrency:
+  group: barwani
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -22,9 +30,15 @@ jobs:
       - name: Pick command
         id: cmd
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "c=${{ inputs.command }}" >> $GITHUB_OUTPUT;
-          elif [ "${{ github.event.schedule }}" = "0 12 * * *" ]; then echo "c=prepare" >> $GITHUB_OUTPUT;
-          else echo "c=publish" >> $GITHUB_OUTPUT; fi
+          case "${{ github.event.schedule }}" in
+            "30 11 * * 0")  echo "c=plan" >> $GITHUB_OUTPUT ;;
+            "30 2 * * 1,4") echo "c=post --slot weather" >> $GITHUB_OUTPUT ;;
+            "0 4 * * *")    echo "c=post --slot subah" >> $GITHUB_OUTPUT ;;
+            "30 7 * * *")   echo "c=post --slot dopahar" >> $GITHUB_OUTPUT ;;
+            "0 13 * * *")   echo "c=post --slot shaam" >> $GITHUB_OUTPUT ;;
+            *) if [ -n "${{ inputs.slot }}" ]; then echo "c=${{ inputs.command }} --slot ${{ inputs.slot }}" >> $GITHUB_OUTPUT;
+               else echo "c=${{ inputs.command }}" >> $GITHUB_OUTPUT; fi ;;
+          esac
       - name: Run engine
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

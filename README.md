@@ -1,18 +1,30 @@
 # Barwani Daily engine
 
-Builds one Hindi info post a day for the Barwani page and publishes it to Instagram.
+Builds 3 to 4 Hindi info posts a day for the Barwani page and publishes them to Instagram,
+with one approval per week.
 
-## What it does each day (times IST)
-- **5:30 PM** `prepare`: picks the day's slot from `config.json` > `calendar`, builds the card, writes
-  the caption, saves the image to `docs/posts/`, and opens a GitHub issue with the image and caption.
-- **8:00 PM** `publish`: if that issue has the label `approved`, it posts to Instagram and closes the
-  issue. If not, it skips the day.
+## The week (times IST)
+- **Sunday 5:00 PM** `plan`: picks next Monday to Sunday's cards from the bank, draws them into
+  `docs/plan/<monday>/`, and opens one issue "Posts for week of <monday>" with every card and caption.
+- **Add the label `approved` to that issue once.** That approves the whole week. Untick a line to
+  skip that one post; remove the label or close the issue to stop the rest of the week.
+- Slots, each run by `post --slot`:
+  - **8:00 AM** Mon and Thu: weather (live data, built on the day)
+  - **9:30 AM** daily: places, history, useful info or festivals; date-pinned cards go here
+  - **1:00 PM**: health tip Mon, Wed, Fri (under the doctor's name); quiz on other days
+  - **6:30 PM**: mandi rates Mon to Sat (live, skipped if too few fresh rates or unchanged); a bank card on Sunday
+- Each post adds a comment on the week's issue; the issue closes itself after Sunday 6:30 PM.
+- Instagram allows 100 API posts per 24 hours, so 4 a day is far inside the limit.
+- `python run.py plan --dry --date 2026-12-21` draws a week locally without git or an issue.
+
+The old one-a-day commands (`prepare`, `publish`) still work by hand but are no longer scheduled.
 
 ## Where the content comes from
 - **Mandi (Mon) and weather (Thu):** pulled and drawn by code, no AI. Mandi rows older than 3 days
   are dropped, and with fewer than 4 fresh rates the day uses a bank post instead. Weather is Open-Meteo (free, credit shown on the card).
-- **Health, places, history, festivals, quiz:** from the content bank in `bank/*.json`. Only items
-  with `"approved": true` are ever posted. `pin_date` (MM-DD) or `date` (YYYY-MM-DD) pins an item
+- **Health, places, history, useful info, festivals, quiz:** from the content bank in `bank/*.json`.
+  Each item is used once. Approval happens on the weekly issue; an item with `"hold": true` is never picked.
+  `check` notes on an item are shown on the issue next to that card. `pin_date` (MM-DD) or `date` (YYYY-MM-DD) pins an item
   to a day, for example Bhima Nayak on 29 December.
 - **Captions:** Claude rewrites the card's facts as a short caption. If it adds any number that is
   not on the card, the engine throws that caption away and uses a plain one.

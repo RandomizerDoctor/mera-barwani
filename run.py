@@ -4,12 +4,17 @@
   python run.py publish [--date YYYY-MM-DD]   publish it if approved (or if mode allows auto)
   python run.py preview --date YYYY-MM-DD     build locally only, no queue, no posting
   python run.py check                         confirm the Instagram token works, posts nothing
+  python run.py plan [--date YYYY-MM-DD]      plan the next Mon-Sun (or the week of --date) and open one review issue
+  python run.py post --slot SLOT [--date ...] post one slot (weather, subah, dopahar, shaam) if the week is approved
+  python run.py plan --dry --date ...         draw the week's cards locally, no git, no issue
 """
 import argparse
 import datetime as dt
 import json
 import os
+import subprocess
 import sys
+import time
 
 import captions
 import posts
@@ -81,13 +86,156 @@ def cmd_publish(cfg, day):
     print(f"Published {day}: {media_id}")
 
 
+def base_url(cfg):
+    return (os.environ.get("PUBLIC_BASE_URL") or cfg["public_base_url"]).rstrip("/")
+
+
+def git_save(msg):
+    """Commit docs/ and bank/ and push, retrying if another run pushed first."""
+    def g(*a, check=True):
+        return subprocess.run(["git", *a], cwd=HERE, check=check, capture_output=True, text=True)
+    g("config", "user.name", "barwani-daily-bot")
+    g("config", "user.email", "actions@users.noreply.github.com")
+    g("add", "docs", "bank")
+    if g("diff", "--cached", "--quiet", check=False).returncode == 0:
+        return
+    g("commit", "-m", msg)
+    for i in range(4):
+        g("pull", "--rebase", "-q", check=False)
+        if g("push", check=False).returncode == 0:
+            return
+        time.sleep(2 ** (i + 1))
+    sys.exit("git push failed")
+
+
+def plan_path(monday):
+    return os.path.join(HERE, "docs", "plan", f"{monday.isoformat()}.json")
+
+
+def cmd_plan(cfg, monday, dry=False):
+    import review
+    path = plan_path(monday)
+    if os.path.exists(path) and not dry:
+        print(f"Week {monday} is already planned; nothing to do.")
+        return
+    outdir = os.path.join(HERE, "docs", "plan", monday.isoformat())
+    os.makedirs(outdir, exist_ok=True)
+    records = []
+    for day, slot, kind, item in posts.plan_week(cfg, monday):
+        rec = {"date": day.isoformat(), "slot": slot, "time": posts.SLOTS[slot], "kind": kind}
+        if kind == "bank":
+            post = posts.bank_post(item, cfg, day)
+            img = render.render(post, cfg, os.path.join(outdir, f"{day.isoformat()}-{slot}.jpg"))
+            rec.update(category=post["category"], bank_id=item["id"],
+                       title=f"{posts.TAGS[post['category']]}: {item.get('question') or post['title']}",
+                       caption=captions.caption(post, cfg["claude_model"]), check=item.get("check"),
+                       image_path=os.path.relpath(img, os.path.join(HERE, "docs")))
+            if not dry:
+                posts.mark_used(item, day)
+        elif kind == "mausam":
+            rec.update(category="mausam", title="मौसम: 7 दिन का पूर्वानुमान (live data)")
+        else:
+            rec.update(category="mandi", title="मंडी भाव (live data)")
+        records.append(rec)
+    with open(path if not dry else os.path.join(outdir, "plan.json"), "w", encoding="utf-8") as fh:
+        json.dump(records, fh, ensure_ascii=False, indent=2)
+    left = posts.bank_left()
+    print(f"Planned {len(records)} posts for week of {monday}. Bank left after this week: {left}")
+    if dry:
+        return
+    git_save(f"Plan for week of {monday}")
+    first = next((r for r in records if r["kind"] == "bank"), None)
+    if first:
+        import publish
+        publish.wait_for_public(f"{base_url(cfg)}/{first['image_path']}")
+    n = review.open_week_issue(monday, records, base_url(cfg))
+    if sum(left.values()) < 20:
+        review.comment(n, f"Heads-up: the content bank is running low ({left}). Ask Claude to write more.")
+    print(f"Opened issue #{n}")
+
+
+def cmd_post(cfg, day, slot):
+    import publish
+    import review
+    monday = day - dt.timedelta(days=day.weekday())
+    path = plan_path(monday)
+    if not os.path.exists(path):
+        print(f"No plan for week of {monday}.")
+        return
+    with open(path, encoding="utf-8") as fh:
+        records = json.load(fh)
+    issue = review.find_week_issue(monday)
+    try:
+        rec = next((r for r in records if r["date"] == day.isoformat() and r["slot"] == slot), None)
+        if rec is None or rec.get("media_id") or rec.get("skipped"):
+            print("Nothing to post in this slot.")
+            return
+        if issue is None or not review.is_approved(issue):
+            print("Week not approved (or issue closed); not posting.")
+            return
+        if not review.ticked(issue, review.key(rec)):
+            print("Unticked in the review issue; skipping.")
+            rec["skipped"] = "unticked"
+            return
+        if rec["kind"] == "bank":
+            url = f"{base_url(cfg)}/{rec['image_path']}"
+            cap = rec["caption"]
+        else:
+            post = posts.mandi_post(cfg, day) if rec["kind"] == "mandi" else posts.weather_post(cfg, day)
+            if post is None:
+                print("Too few fresh mandi rates; skipping.")
+                rec["skipped"] = "no data"
+                return
+            if rec["kind"] == "mandi":
+                sig = json.dumps(post["facts"]["rows"], ensure_ascii=False)
+                if any(r.get("data_sig") == sig for r in records):
+                    print("Mandi rates unchanged since the last card; skipping.")
+                    rec["skipped"] = "unchanged"
+                    return
+                rec["pending_sig"] = sig
+            os.makedirs(OUT, exist_ok=True)
+            img = render.render(post, cfg, os.path.join(OUT, f"{day.isoformat()}-{slot}.jpg"))
+            cap = captions.caption(post, cfg["claude_model"])
+            rec["caption"] = cap
+            git_save(f"{rec['kind']} card for {day}")
+            url = f"{base_url(cfg)}/{os.path.relpath(img, os.path.join(HERE, 'docs'))}"
+        if not publish.wait_for_public(url):
+            sys.exit(f"Image is not public yet at {url}")
+        media_id = publish.publish_image((os.environ.get("IG_USER_ID") or cfg.get("ig_user_id")),
+                                         os.environ["IG_ACCESS_TOKEN"], url, cap, cfg["instagram_api_version"])
+        rec["media_id"] = media_id
+        if rec.pop("pending_sig", None):
+            rec["data_sig"] = json.dumps(post["facts"]["rows"], ensure_ascii=False)
+        review.comment(issue["number"], f"Posted `{review.key(rec)}` {rec['title']} (media id {media_id}).")
+        print(f"Published {review.key(rec)}: {media_id}")
+    finally:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(records, fh, ensure_ascii=False, indent=2)
+        git_save(f"Post log {day} {slot}")
+        if day.weekday() == 6 and slot == "shaam" and issue is not None:
+            done = sum(1 for r in records if r.get("media_id"))
+            review.close_with_comment(issue["number"], f"Week over: {done} of {len(records)} posts went out.")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["prepare", "publish", "preview", "check"])
+    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post"])
     ap.add_argument("--date")
+    ap.add_argument("--slot", choices=list(posts.SLOTS))
+    ap.add_argument("--dry", action="store_true")
     args = ap.parse_args()
     cfg = load_cfg()
     day = dt.date.fromisoformat(args.date) if args.date else today_ist(cfg)
+    if args.command == "plan":
+        # with no date: the coming Monday (run on Sunday evening); with a date: that date's week
+        monday = day - dt.timedelta(days=day.weekday()) if args.date else day + dt.timedelta(days=7 - day.weekday())
+        cmd_plan(cfg, monday, args.dry)
+        return
+    if args.command == "post":
+        if not args.slot:
+            sys.exit("post needs --slot")
+        cmd_post(cfg, day, args.slot)
+        return
     if args.command == "check":
         import publish
         token = os.environ.get("IG_ACCESS_TOKEN")

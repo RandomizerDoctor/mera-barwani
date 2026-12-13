@@ -12,6 +12,7 @@ THEMES = {  # header colour, accent colour
     "jagah": ((21, 94, 117), (253, 186, 116)),
     "tyohar": ((157, 23, 77), (253, 224, 71)),
     "quiz": ((76, 29, 149), (196, 181, 253)),
+    "jankari": ((15, 118, 110), (254, 215, 170)),
 }
 
 
@@ -55,6 +56,8 @@ def render(post, cfg, out_path):
     size = 72
     while size > 44 and d.textlength(post["title"], font=_font(True, size)) > W - 120:
         size -= 4
+    if d.textlength(post["title"], font=_font(True, size)) > W - 120:
+        raise ValueError("Title too long for one line")
     d.text((60, 300), post["title"], font=_font(True, size), fill=main if post["layout"] != "table" else (20, 20, 20))
     y = 300 + size + 20
     if post.get("subtitle"):
@@ -73,6 +76,21 @@ def render(post, cfg, out_path):
             d.text((90, y + 8), a, font=bf, fill=(20, 20, 20))
             d.text((W - 90 - d.textlength(b, font=bf), y + 8), b, font=bf, fill=main)
             y += step
+    elif post["layout"] == "quiz":
+        qf = _font(True, 50)
+        for line in _wrap(d, post["question"], qf, W - 120):
+            d.text((60, y), line, font=qf, fill=(25, 25, 25))
+            y += 66
+        y += 30
+        of = _font(False, 44)
+        for letter, opt in zip("ABCD", post["items"]):
+            d.rounded_rectangle([60, y, W - 60, y + 92], radius=22, fill=(240, 236, 250), outline=acc, width=3)
+            d.ellipse([84, y + 18, 140, y + 74], fill=main)
+            d.text((112 - d.textlength(letter, font=_font(True, 34)) / 2, y + 26), letter, font=_font(True, 34), fill="white")
+            d.text((166, y + 20), opt, font=of, fill=(25, 25, 25))
+            y += 116
+        if y > bottom:
+            raise ValueError("Quiz too long for one card")
     else:
         bf = _font(False, 42)
         for i, item in enumerate(post["items"], 1):
@@ -91,7 +109,10 @@ def render(post, cfg, out_path):
             if y > bottom:
                 raise ValueError("Text too long for one card; shorten the items")
     if post.get("closing"):
-        d.text((60, y + 10), post["closing"], font=_font(True, 46), fill=main)
+        cf = _font(True, 46)
+        if y + 70 > H - 205 or d.textlength(post["closing"], font=cf) > W - 120:
+            raise ValueError("Closing line does not fit; shorten the items or the closing")
+        d.text((60, y + 10), post["closing"], font=cf, fill=main)
     small = _font(False, 28)
     if post.get("note"):
         d.text((60, H - 195), post["note"], font=small, fill=(90, 90, 90))

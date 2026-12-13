@@ -13,7 +13,7 @@ HI_MONTHS = ["जनवरी", "फरवरी", "मार्च", "अप्
 WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 TAGS = {"mandi": "आज का मंडी भाव", "mausam": "हफ्ते का मौसम", "itihas": "बड़वानी का इतिहास",
         "sehat": "डॉक्टर की सलाह", "jagah": "बड़वानी की जगहें", "tyohar": "त्योहार और मेले",
-        "quiz": "बड़वानी GK"}
+        "quiz": "बड़वानी GK", "jankari": "काम की जानकारी"}
 CROP_PRIORITY = ["कपास", "गेहूं", "सोयाबीन", "मक्का", "चना", "प्याज", "हरी मिर्च", "टमाटर", "मटर"]
 BANK_DIR = os.path.join(os.path.dirname(__file__), "bank")
 
@@ -82,9 +82,13 @@ def weather_post(cfg, day):
 def bank_post(item, cfg, day):
     post = {"category": item["category"], "layout": item.get("layout", "bullets"),
             "tag": TAGS[item["category"]], "title": item["title"], "subtitle": item.get("subtitle"),
-            "items": item["items"], "closing": item.get("closing"), "source": item.get("source"),
+            "items": item.get("items", []), "closing": item.get("closing"), "source": item.get("source"),
             "date_label": item.get("date_label") or hi_date(day), "bank_id": item["id"],
-            "answer": item.get("answer"), "facts": {k: item.get(k) for k in ("title", "items", "closing", "answer")}}
+            "answer": item.get("answer"), "question": item.get("question"), "rows": item.get("rows"),
+            "facts": {k: item.get(k) for k in ("title", "subtitle", "items", "rows", "question", "closing", "answer")}}
+    if item["category"] == "quiz":
+        post["layout"] = "quiz"
+        post["title"] = item.get("title") or "आज का सवाल"
     if item["category"] == "sehat":
         post["signature"] = cfg["doctor_signature"]
         post["layout"] = "numbered"
@@ -114,3 +118,67 @@ def pick(cfg, day):
             item = min(options, key=lambda b: b.get("used_on") or "0000")
             return bank_post(item, cfg, day), item
     return None, None
+
+
+# ---------- weekly plan: 3 to 4 posts a day, one approval per week ----------
+SLOTS = {  # slot: (IST time shown to him, what goes there)
+    "weather": "8:00 AM", "subah": "9:30 AM", "dopahar": "1:00 PM", "shaam": "6:30 PM"}
+MORNING_CATS = ["jagah", "itihas", "jankari", "tyohar"]
+
+
+def _free(bank, cats):
+    return [b for b in bank if b["category"] in cats and not b.get("date") and not b.get("pin_date")
+            and not b.get("used_on") and not b.get("hold")]
+
+
+def plan_week(cfg, monday):
+    """Return [(day, slot, kind, item_or_None)] for Mon..Sun. kind is mandi, mausam or bank.
+    Bank items are reserved here; data cards are built live on the day."""
+    bank = load_bank()
+    taken, entries = set(), []
+    cycle = ["jagah", "jankari", "itihas", "jagah", "jankari", "itihas", "jagah", "tyohar"]
+    turn = (monday.toordinal() // 7) % len(cycle)  # so each week starts at a different point
+
+    def take(cats):
+        pool = [b for b in _free(bank, cats) if b["id"] not in taken]
+        if not pool:
+            return None
+        taken.add(pool[0]["id"])
+        return pool[0]
+
+    def morning():
+        nonlocal turn
+        for _ in range(len(cycle)):
+            cat = cycle[turn % len(cycle)]
+            turn += 1
+            item = take([cat])
+            if item:
+                return item
+        return None
+
+    for i in range(7):
+        day = monday + dt.timedelta(days=i)
+        wd = day.weekday()
+        if wd in (0, 3):
+            entries.append((day, "weather", "mausam", None))
+        pinned = next((b for b in bank if not b.get("hold") and
+                       (b.get("date") == day.isoformat() or b.get("pin_date") == day.strftime("%m-%d"))), None)
+        item = pinned or morning()
+        if item:
+            taken.add(item["id"])
+            entries.append((day, "subah", "bank", item))
+        item = take(["sehat"] if wd in (0, 2, 4) else ["quiz"])
+        if item:
+            entries.append((day, "dopahar", "bank", item))
+        if wd < 6:
+            entries.append((day, "shaam", "mandi", None))
+        else:
+            item = morning()
+            if item:
+                entries.append((day, "shaam", "bank", item))
+    return entries
+
+
+def bank_left():
+    bank = load_bank()
+    return {c: len(_free(bank, [c])) for c in MORNING_CATS + ["sehat", "quiz"]}
