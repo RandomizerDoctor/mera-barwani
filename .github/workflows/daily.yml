@@ -1,10 +1,9 @@
 name: Barwani Daily
 on:
-  # The daily schedule stays off until you say yes to switching on auto-posting.
-  # To switch it on, remove the # from the three lines below.
-  # schedule:
-  #   - cron: "0 12 * * *"    # 5:30 PM IST: build today's post and open a review issue
-  #   - cron: "30 14 * * *"   # 8:00 PM IST: publish it if approved
+  # Switched on 13 Dec 2026 on your yes. To pause, put a # back in front of these three lines.
+  schedule:
+    - cron: "0 12 * * *"    # 5:30 PM IST: build today's post and open a review issue
+    - cron: "30 14 * * *"   # 8:00 PM IST: publish it if approved
   workflow_dispatch:
     inputs:
       command: {description: "check, preview, prepare or publish", required: true, default: "preview"}

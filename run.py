@@ -62,12 +62,12 @@ def cmd_prepare(cfg, day):
 def cmd_publish(cfg, day):
     import publish
     import review
-    with open(os.path.join(OUT, f"{day.isoformat()}.json"), encoding="utf-8") as fh:
-        record = json.load(fh)
     issue = review.find_issue(day)
     if issue is None:
         print("No open review issue for today (skipped or already handled).")
         return
+    with open(os.path.join(OUT, f"{day.isoformat()}.json"), encoding="utf-8") as fh:
+        record = json.load(fh)
     if not review.is_approved(issue):
         review.close_with_comment(issue["number"], "Not approved in time, so it was not posted.")
         print("Not approved; skipped.")
