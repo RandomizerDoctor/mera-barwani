@@ -13,6 +13,7 @@ on:
       command: {description: "check, preview, plan or post (old: prepare, publish)", required: true, default: "preview"}
       date: {description: "YYYY-MM-DD (optional)", required: false, default: ""}
       slot: {description: "for post: weather, subah, dopahar or shaam", required: false, default: ""}
+      bank_id: {description: "for oneoff: the bank card id to post now", required: false, default: ""}
 permissions:
   contents: write
   issues: write
@@ -36,7 +37,8 @@ jobs:
             "0 4 * * *")    echo "c=post --slot subah" >> $GITHUB_OUTPUT ;;
             "30 7 * * *")   echo "c=post --slot dopahar" >> $GITHUB_OUTPUT ;;
             "0 13 * * *")   echo "c=post --slot shaam" >> $GITHUB_OUTPUT ;;
-            *) if [ -n "${{ inputs.slot }}" ]; then echo "c=${{ inputs.command }} --slot ${{ inputs.slot }}" >> $GITHUB_OUTPUT;
+            *) if [ -n "${{ inputs.bank_id }}" ]; then echo "c=${{ inputs.command }} --bank-id ${{ inputs.bank_id }}" >> $GITHUB_OUTPUT;
+               elif [ -n "${{ inputs.slot }}" ]; then echo "c=${{ inputs.command }} --slot ${{ inputs.slot }}" >> $GITHUB_OUTPUT;
                else echo "c=${{ inputs.command }}" >> $GITHUB_OUTPUT; fi ;;
           esac
       - name: Run engine

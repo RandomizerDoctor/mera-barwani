@@ -58,7 +58,8 @@ def publish_image(ig_user_id, token, image_url, caption, version="v23.0"):
     ig_user_id = ig_user_id or my_user_id(token, version)
     r = requests.post(f"{BASE}/{version}/{ig_user_id}/media", timeout=60,
                       data={"image_url": image_url, "caption": caption, "access_token": token})
-    r.raise_for_status()
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram refused the image: {r.text[:500]}")
     container = r.json()["id"]
     for _ in range(20):
         s = requests.get(f"{BASE}/{version}/{container}", timeout=30,
@@ -70,8 +71,16 @@ def publish_image(ig_user_id, token, image_url, caption, version="v23.0"):
         time.sleep(6)
     r = requests.post(f"{BASE}/{version}/{ig_user_id}/media_publish", timeout=60,
                       data={"creation_id": container, "access_token": token})
-    r.raise_for_status()
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram refused to publish: {r.text[:500]}")
     return r.json()["id"]
+
+
+def permalink(media_id, token, version="v23.0"):
+    token = clean(token)
+    r = requests.get(f"{base_for(token)}/{version}/{media_id}", timeout=30,
+                     params={"fields": "permalink", "access_token": token})
+    return r.json().get("permalink")
 
 
 def wait_for_public(url, tries=20):

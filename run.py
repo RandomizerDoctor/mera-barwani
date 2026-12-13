@@ -217,9 +217,34 @@ def cmd_post(cfg, day, slot):
             review.close_with_comment(issue["number"], f"Week over: {done} of {len(records)} posts went out.")
 
 
+def cmd_oneoff(cfg, day, bank_id):
+    """Post one bank card right now (outside the weekly plan), on his explicit yes."""
+    import publish
+    item = next((b for b in posts.load_bank() if b["id"] == bank_id), None)
+    if item is None or item.get("used_on"):
+        sys.exit(f"{bank_id} not found or already used")
+    post = posts.bank_post(item, cfg, day)
+    os.makedirs(OUT, exist_ok=True)
+    img = render.render(post, cfg, os.path.join(OUT, f"{day.isoformat()}-{bank_id}.jpg"))
+    cap = captions.caption(post, cfg["claude_model"])
+    posts.mark_used(item, day)
+    git_save(f"One-off card {bank_id}")
+    url = f"{base_url(cfg)}/{os.path.relpath(img, os.path.join(HERE, 'docs'))}"
+    if not publish.wait_for_public(url):
+        sys.exit(f"Image is not public yet at {url}")
+    media_id = publish.publish_image((os.environ.get("IG_USER_ID") or cfg.get("ig_user_id")),
+                                     os.environ["IG_ACCESS_TOKEN"], url, cap, cfg["instagram_api_version"])
+    print(f"Published one-off {bank_id}: {media_id}")
+    try:
+        print("Permalink:", publish.permalink(media_id, os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_version"]))
+    except Exception as exc:
+        print(f"Could not read permalink: {exc}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post"])
+    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post", "oneoff"])
+    ap.add_argument("--bank-id")
     ap.add_argument("--date")
     ap.add_argument("--slot", choices=list(posts.SLOTS))
     ap.add_argument("--dry", action="store_true")
@@ -230,6 +255,9 @@ def main():
         # with no date: the coming Monday (run on Sunday evening); with a date: that date's week
         monday = day - dt.timedelta(days=day.weekday()) if args.date else day + dt.timedelta(days=7 - day.weekday())
         cmd_plan(cfg, monday, args.dry)
+        return
+    if args.command == "oneoff":
+        cmd_oneoff(cfg, day, args.bank_id)
         return
     if args.command == "post":
         if not args.slot:
