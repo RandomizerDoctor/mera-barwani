@@ -7,7 +7,7 @@ on:
   #   - cron: "30 14 * * *"   # 8:00 PM IST: publish it if approved
   workflow_dispatch:
     inputs:
-      command: {description: "preview, prepare or publish", required: true, default: "preview"}
+      command: {description: "check, preview, prepare or publish", required: true, default: "preview"}
       date: {description: "YYYY-MM-DD (optional)", required: false, default: ""}
 permissions:
   contents: write

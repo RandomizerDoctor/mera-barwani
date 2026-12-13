@@ -3,6 +3,7 @@
   python run.py prepare [--date YYYY-MM-DD]   build the day's post and put it in the review queue
   python run.py publish [--date YYYY-MM-DD]   publish it if approved (or if mode allows auto)
   python run.py preview --date YYYY-MM-DD     build locally only, no queue, no posting
+  python run.py check                         confirm the Instagram token works, posts nothing
 """
 import argparse
 import datetime as dt
@@ -82,11 +83,23 @@ def cmd_publish(cfg, day):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["prepare", "publish", "preview"])
+    ap.add_argument("command", choices=["prepare", "publish", "preview", "check"])
     ap.add_argument("--date")
     args = ap.parse_args()
     cfg = load_cfg()
     day = dt.date.fromisoformat(args.date) if args.date else today_ist(cfg)
+    if args.command == "check":
+        import publish
+        token = os.environ.get("IG_ACCESS_TOKEN")
+        if not token:
+            sys.exit("IG_ACCESS_TOKEN secret is missing.")
+        r = publish.requests.get(f"{publish.BASE}/{cfg['instagram_api_version']}/me", timeout=30,
+                                 params={"fields": "user_id,username,account_type", "access_token": token})
+        body = r.json()
+        if r.status_code != 200:
+            sys.exit(f"Token check failed: {body.get('error', {}).get('message', body)}")
+        print(f"Token works for @{body.get('username')} (account type: {body.get('account_type')}). Nothing was posted.")
+        return
     if args.command == "preview":
         record, _ = build(cfg, day)
         print(json.dumps(record, ensure_ascii=False, indent=2))
