@@ -108,7 +108,8 @@ def pick(cfg, day):
     if category == "mausam":
         return weather_post(cfg, day), None
     for cat in (category, cfg["fallback_category"]):
-        options = [b for b in bank if b["category"] == cat and not b.get("date") and not b.get("pin_date")]
+        options = [b for b in bank if b["category"] == cat and not b.get("date") and not b.get("pin_date")
+                   and not b.get("used_on")]  # each bank post goes out once
         if options:
             item = min(options, key=lambda b: b.get("used_on") or "0000")
             return bank_post(item, cfg, day), item
