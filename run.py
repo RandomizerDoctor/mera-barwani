@@ -54,7 +54,7 @@ def cmd_prepare(cfg, day):
         return
     if item:
         posts.mark_used(item, day)
-    url = f"{os.environ['PUBLIC_BASE_URL'].rstrip('/')}/posts/{day.isoformat()}.jpg"
+    url = f"{(os.environ.get('PUBLIC_BASE_URL') or cfg['public_base_url']).rstrip('/')}/posts/{day.isoformat()}.jpg"
     n = review.open_issue(day, url, record["caption"], auto_ok(cfg, record["category"]))
     print(f"Queued post for {day} as issue #{n}")
 
@@ -72,7 +72,7 @@ def cmd_publish(cfg, day):
         review.close_with_comment(issue["number"], "Not approved in time, so it was not posted.")
         print("Not approved; skipped.")
         return
-    url = f"{os.environ['PUBLIC_BASE_URL'].rstrip('/')}/posts/{day.isoformat()}.jpg"
+    url = f"{(os.environ.get('PUBLIC_BASE_URL') or cfg['public_base_url']).rstrip('/')}/posts/{day.isoformat()}.jpg"
     if not publish.wait_for_public(url):
         sys.exit(f"Image is not public yet at {url}")
     media_id = publish.publish_image((os.environ.get("IG_USER_ID") or cfg.get("ig_user_id")), os.environ["IG_ACCESS_TOKEN"], url,

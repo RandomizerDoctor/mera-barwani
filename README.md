@@ -46,8 +46,8 @@ Still to do, about 20 minutes:
    console and add it the same way as secret `ANTHROPIC_API_KEY`. Without it, posts use plain captions.
 4. **Make the images public:** Settings > General > Change visibility > Public (secrets stay hidden),
    then Settings > Pages > deploy from branch `main`, folder `/docs`.
-5. **Pages address:** Settings > Secrets and variables > Actions > Variables > New variable,
-   name `PUBLIC_BASE_URL`, value `https://randomizerdoctor.github.io/mera-barwani`.
+5. **Pages address:** already set in `config.json` > `public_base_url`. A variable `PUBLIC_BASE_URL`
+   overrides it if the address ever changes.
 6. **Test with no posting:** Actions > Barwani Daily > Run workflow > `prepare`. It opens an issue
    with the day's card and caption and posts nothing.
 7. **Switch on:** remove the `#` from the three `schedule` lines in `.github/workflows/daily.yml`.
