@@ -40,8 +40,8 @@ Still to do, about 20 minutes:
      starts with `EAA` and never expires.
 2. **Put the token in GitHub:** this repo > Settings > Secrets and variables > Actions >
    New repository secret, name `IG_ACCESS_TOKEN`, paste the token. Never paste it in chat.
-   Also add secret `IG_USER_ID` = the number under `mera.barwani` on the Meta page
-   (`17841473760035150`). It's required for `EAA` tokens; `IG` tokens can look it up themselves.
+   The account id for `EAA` tokens (`17841473760035150`, the number under `mera.barwani` on the
+   Meta page) is in `config.json` > `ig_user_id`. A secret `IG_USER_ID` overrides it if ever needed.
 3. **Captions (optional, costs money):** for Claude-written captions, make an API key in Anthropic's
    console and add it the same way as secret `ANTHROPIC_API_KEY`. Without it, posts use plain captions.
 4. **Make the images public:** Settings > General > Change visibility > Public (secrets stay hidden),
