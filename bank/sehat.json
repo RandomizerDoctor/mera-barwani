@@ -27,7 +27,7 @@
     ],
     "source": "rehydrate.org (WHO फॉर्मूला)",
     "used_on": "2026-12-16",
-    "check": "HEALTH TIP: goes out under your name. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line."
   },
   {
     "id": "kutta-kate",
@@ -41,7 +41,7 @@
       "बिल्ली या बंदर के काटने-खरोंचने पर भी यही करें।"
     ],
     "used_on": "2026-12-18",
-    "check": "HEALTH TIP: goes out under your name. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line."
   },
   {
     "id": "tb",
@@ -55,7 +55,7 @@
     ],
     "source": "स्वास्थ्य मंत्रालय (निक्षय पोषण)",
     "used_on": null,
-    "check": "HEALTH TIP: goes out under your name. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line."
   },
   {
     "id": "sickle-cell",
@@ -68,7 +68,7 @@
       "खूब पानी पिएँ, ठंड से बचें, बुखार हो तो तुरंत डॉक्टर।",
       "शादी से पहले दोनों की जाँच बच्चों को बचा सकती है।"
     ],
-    "check": "HEALTH TIP: goes out under your name. Check every line. Check that free sickle cell testing is available at your local government hospitals.",
+    "check": "HEALTH TIP: health advice. Check every line. Check that free sickle cell testing is available at your local government hospitals.",
     "used_on": null
   },
   {
@@ -82,7 +82,7 @@
       "खाने के साथ चाय न पिएँ, एक घंटा रुकें।"
     ],
     "used_on": null,
-    "check": "HEALTH TIP: goes out under your name. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line."
   },
   {
     "id": "keetnashak",
@@ -96,7 +96,7 @@
       "चक्कर, उल्टी या ज़्यादा पसीना हो तो 108, डिब्बा साथ ले जाएँ।"
     ],
     "used_on": null,
-    "check": "HEALTH TIP: goes out under your name. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line."
   },
   {
     "id": "bp-sugar",
@@ -110,7 +110,7 @@
       "दवा शुरू हो तो अपने मन से बंद न करें।"
     ],
     "used_on": null,
-    "check": "HEALTH TIP: goes out under your name. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line."
   },
   {
     "id": "garbhavastha",
@@ -124,6 +124,6 @@
       "खून आना, सूजन, तेज़ सिरदर्द या धुंधला दिखे तो तुरंत अस्पताल।"
     ],
     "used_on": null,
-    "check": "HEALTH TIP: goes out under your name. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line."
   }
 ]

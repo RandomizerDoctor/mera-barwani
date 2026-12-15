@@ -90,7 +90,8 @@ def bank_post(item, cfg, day):
         post["layout"] = "quiz"
         post["title"] = item.get("title") or "आज का सवाल"
     if item["category"] == "sehat":
-        post["signature"] = cfg["doctor_signature"]
+        if cfg.get("doctor_signature"):
+            post["signature"] = cfg["doctor_signature"]
         post["layout"] = "numbered"
     return post
 

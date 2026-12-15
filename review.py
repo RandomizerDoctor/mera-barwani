@@ -75,7 +75,7 @@ def week_body(monday, records, base_url):
            "- To stop everything left this week, remove the label or close the issue.",
            "- Weather and mandi cards use live data, so they are built on the day. Your approval covers them "
            "too. A mandi card is skipped if there are too few fresh rates or they haven't changed.",
-           "- Lines marked **HEALTH TIP** go out under your name. Lines marked **CHECK** have a fact I could "
+           "- Lines marked **HEALTH TIP** are health advice, so read every line. Lines marked **CHECK** have a fact I could "
            "not fully confirm.",
            "", "### The week", ""]
     for r in records:

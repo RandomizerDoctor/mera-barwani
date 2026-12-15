@@ -71,6 +71,7 @@ def caption(post, model):
     if post.get("answer"):  # the answer sits below the fold of the caption
         cap += f"\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: {post['answer']}"
     if post["category"] == "sehat":
-        cap += f"\n\n{post.get('signature', '')}\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।"
+        sig = f"\n\n{post['signature']}" if post.get("signature") else "\n"
+        cap += f"{sig}\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।"
     credit = f"\n\nस्रोत: {post['source']}" if post.get("source") else ""
     return f"{cap}{credit}\n\n{HASHTAGS[post['category']]}"
