@@ -54,7 +54,7 @@
       "इलाज के दौरान निक्षय पोषण योजना से ₹1000 हर महीने।"
     ],
     "source": "स्वास्थ्य मंत्रालय (निक्षय पोषण)",
-    "used_on": null,
+    "used_on": "2026-12-21",
     "check": "HEALTH TIP: health advice. Check every line."
   },
   {
@@ -69,7 +69,7 @@
       "शादी से पहले दोनों की जाँच बच्चों को बचा सकती है।"
     ],
     "check": "HEALTH TIP: health advice. Check every line. Check that free sickle cell testing is available at your local government hospitals.",
-    "used_on": null
+    "used_on": "2026-12-23"
   },
   {
     "id": "anemia",
@@ -81,7 +81,7 @@
       "गर्भवती महिलाएँ और किशोरियाँ आयरन की गोली अस्पताल या आँगनवाड़ी से लें।",
       "खाने के साथ चाय न पिएँ, एक घंटा रुकें।"
     ],
-    "used_on": null,
+    "used_on": "2026-12-25",
     "check": "HEALTH TIP: health advice. Check every line."
   },
   {

@@ -64,7 +64,7 @@
     ],
     "closing": "किसान भाइयों तक पहुँचाएँ।",
     "source": "mkisan.gov.in",
-    "used_on": null
+    "used_on": "2026-12-24"
   },
   {
     "id": "online-thagi",
@@ -77,7 +77,7 @@
       "ठगी हो जाए तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत करें।"
     ],
     "source": "cybercrime.gov.in",
-    "used_on": null
+    "used_on": "2026-12-27"
   },
   {
     "id": "boliyan",
@@ -143,6 +143,6 @@
     "date_label": "23 दिसंबर",
     "closing": "अन्नदाता को नमन।",
     "source": "mkisan.gov.in",
-    "used_on": null
+    "used_on": "2026-12-23"
   }
 ]

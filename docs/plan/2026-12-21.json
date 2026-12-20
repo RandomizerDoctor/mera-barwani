@@ -1,0 +1,246 @@
+[
+  {
+    "date": "2026-12-21",
+    "slot": "weather",
+    "time": "8:00 AM",
+    "kind": "mausam",
+    "category": "mausam",
+    "title": "मौसम: 7 दिन का पूर्वानुमान (live data)"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jagah",
+    "bank_id": "nimad-ka-paris",
+    "title": "बड़वानी की जगहें: निमाड़ का पेरिस",
+    "caption": "निमाड़ का पेरिस\nबड़वानी शहर को 'निमाड़ का पेरिस' कहा जाता है।\nनाम 'बड़ के वन' यानी बरगद के जंगलों से आया माना जाता है।\nशहर नर्मदा के दक्षिणी किनारे पर, समुद्र तल से करीब 178 मीटर ऊँचा।\n\nस्रोत: barwani.nic.in, Wikipedia\n\n#घूमने_की_जगह #बड़वानी #Barwani #MPTourism #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-21-subah.jpg"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "sehat",
+    "bank_id": "tb",
+    "title": "डॉक्टर की सलाह: 2 हफ्ते से खांसी? TB जाँच कराएँ",
+    "caption": "2 हफ्ते से खांसी? TB जाँच कराएँ\n2 हफ्ते से ज़्यादा खांसी, बुखार, वज़न घटे या रात में पसीना आए तो जाँच कराएँ।\nबलगम की जाँच और इलाज सरकारी अस्पताल में मुफ़्त।\nदवा पूरी अवधि तक रोज़ लें, बीच में न छोड़ें।\nइलाज के दौरान निक्षय पोषण योजना से ₹1000 हर महीने।\n\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।\n\nस्रोत: स्वास्थ्य मंत्रालय (निक्षय पोषण)\n\n#सेहत #डॉक्टर_की_सलाह #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "image_path": "plan/2026-12-21/2026-12-21-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jagah",
+    "bank_id": "sendhwa-shahar",
+    "title": "बड़वानी की जगहें: सेंधवा",
+    "caption": "सेंधवा\nमध्यप्रदेश और महाराष्ट्र की सीमा के पास बसा शहर।\nकपास जिनिंग का बड़ा केंद्र।\nपुराना किला शहर की पहचान है।\nभंवरगढ़ किला सेंधवा से करीब 16 किमी दूर है।\n\nस्रोत: Wikipedia: Barwani district\n\n#घूमने_की_जगह #बड़वानी #Barwani #MPTourism #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "Bhawargarh fort name and 16 km come from Wikipedia only.",
+    "image_path": "plan/2026-12-21/2026-12-22-subah.jpg"
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-rajya",
+    "title": "बड़वानी GK: बड़वानी ज़िले के दक्षिण में कौन सा राज्य है?",
+    "caption": "आज का सवाल\nबड़वानी ज़िले के दक्षिण में कौन सा राज्य है?\nA) गुजरात\nB) महाराष्ट्र\nC) राजस्थान\nD) छत्तीसगढ़\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: B) महाराष्ट्र\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-22-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-23",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jankari",
+    "bank_id": "kisan-diwas",
+    "title": "काम की जानकारी: राष्ट्रीय किसान दिवस",
+    "caption": "राष्ट्रीय किसान दिवस\nपूर्व प्रधानमंत्री चौधरी चरण सिंह की जयंती पर मनाया जाता है।\nबड़वानी के कपास, सोयाबीन, गेहूं, मक्का उगाने वाले हर किसान को सलाम।\nखेती की सलाह: किसान कॉल सेंटर 1800-180-1551\n\nस्रोत: mkisan.gov.in\n\n#काम_की_बात #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-23-subah.jpg"
+  },
+  {
+    "date": "2026-12-23",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "sehat",
+    "bank_id": "sickle-cell",
+    "title": "डॉक्टर की सलाह: सिकल सेल: जाँच ज़रूरी",
+    "caption": "सिकल सेल: जाँच ज़रूरी\nयह खून की जन्मजात बीमारी है, छूने से नहीं फैलती।\nबार-बार हड्डियों में दर्द, खून की कमी या पीलिया हो तो जाँच कराएँ।\nजाँच सरकारी अस्पताल में मुफ़्त।\nखूब पानी पिएँ, ठंड से बचें, बुखार हो तो तुरंत डॉक्टर।\nशादी से पहले दोनों की जाँच बच्चों को बचा सकती है।\n\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।\n\n#सेहत #डॉक्टर_की_सलाह #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "HEALTH TIP: health advice. Check every line. Check that free sickle cell testing is available at your local government hospitals.",
+    "image_path": "plan/2026-12-21/2026-12-23-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-23",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "weather",
+    "time": "8:00 AM",
+    "kind": "mausam",
+    "category": "mausam",
+    "title": "मौसम: 7 दिन का पूर्वानुमान (live data)"
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jankari",
+    "bank_id": "kisan-call",
+    "title": "काम की जानकारी: किसान कॉल सेंटर",
+    "caption": "किसान कॉल सेंटर\n1800-180-1551 पर मुफ़्त कॉल\nसुबह 6 से रात 10 बजे, हफ्ते के सातों दिन\nखेती, बीज, खाद, कीट और मौसम पर सलाह\nहिंदी समेत 22 भाषाओं में बात\n\nस्रोत: mkisan.gov.in\n\n#काम_की_बात #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-24-subah.jpg"
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-robinhood",
+    "title": "बड़वानी GK: 'निमाड़ के रॉबिन हुड' किसे कहा जाता है?",
+    "caption": "आज का सवाल\n'निमाड़ के रॉबिन हुड' किसे कहा जाता है?\nA) तात्या टोपे\nB) भीमा नायक\nC) मंगल पांडे\nD) रानी लक्ष्मीबाई\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: B) शहीद भीमा नायक\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-24-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-25",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "tyohar",
+    "bank_id": "christmas",
+    "title": "त्योहार और मेले: क्रिसमस की शुभकामनाएँ",
+    "caption": "क्रिसमस की शुभकामनाएँ\nप्यार, दया और मेल-जोल का त्योहार।\nठंड में किसी ज़रूरतमंद को कंबल या गर्म कपड़ा दें।\nपरिवार और दोस्तों के साथ समय बिताएँ।\n\n#त्योहार #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-25-subah.jpg"
+  },
+  {
+    "date": "2026-12-25",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "sehat",
+    "bank_id": "anemia",
+    "title": "डॉक्टर की सलाह: खून की कमी (एनीमिया)",
+    "caption": "खून की कमी (एनीमिया)\nथकान, चक्कर, साँस फूलना, चेहरा पीला लगना इसके लक्षण हो सकते हैं।\nहरी पत्तेदार सब्ज़ी, चना, दालें, गुड़ खाएँ।\nगर्भवती महिलाएँ और किशोरियाँ आयरन की गोली अस्पताल या आँगनवाड़ी से लें।\nखाने के साथ चाय न पिएँ, एक घंटा रुकें।\n\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।\n\n#सेहत #डॉक्टर_की_सलाह #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "image_path": "plan/2026-12-21/2026-12-25-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-25",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "itihas",
+    "bank_id": "bawangaja-itihas",
+    "title": "बड़वानी का इतिहास: बावनगजा: 900 साल का इतिहास",
+    "caption": "बावनगजा: 900 साल का इतिहास\n84 फीट की प्रतिमा 12वीं सदी की शुरुआत की मानी जाती है।\nवहाँ के शिलालेखों में 1166 और 1459 ईस्वी के उल्लेख हैं।\n1503 ईस्वी के शिलालेख में मरम्मत का ज़िक्र।\n1989-90 में फिर मरम्मत हुई, जनवरी 1991 में प्रतिष्ठा।\n\nस्रोत: Wikipedia: Bawangaja\n\n#इतिहास #बड़वानी #Barwani #निमाड़ #BarwaniMP #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-26-subah.jpg"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-nagalwadi",
+    "title": "बड़वानी GK: नागलवाड़ी में किस देव का मंदिर है?",
+    "caption": "आज का सवाल\nनागलवाड़ी में किस देव का मंदिर है?\nA) भिलट देव\nB) खाटू श्याम\nC) बाबा रामदेव\nD) काल भैरव\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: A) भिलट देव\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-26-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jagah",
+    "bank_id": "shahar-ghumen",
+    "title": "बड़वानी की जगहें: बड़वानी शहर में घूमें",
+    "caption": "बड़वानी शहर में घूमें\nतीर गोला: खंडवा-बड़ौदा रोड पर, राजा रणजीत सिंह के दिवंगत बेटे की याद में बना।\nसांवरिया सेठ मंदिर\nवैष्णो देवी मंदिर\nनर्मदा किनारे शाम की सैर\n\nस्रोत: Wikipedia: Barwani\n\n#घूमने_की_जगह #बड़वानी #Barwani #MPTourism #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-27-subah.jpg"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-boli",
+    "title": "बड़वानी GK: 2011 की जनगणना में ज़िले की सबसे ज़्यादा बोली जाने वाली मातृभाषा?",
+    "caption": "आज का सवाल\n2011 की जनगणना में ज़िले की सबसे ज़्यादा बोली जाने वाली मातृभाषा?\nA) निमाड़ी\nB) बारेली\nC) हिंदी\nD) भीली\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: B) बारेली (करीब आधे लोग)\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-27-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "bank",
+    "category": "jankari",
+    "bank_id": "online-thagi",
+    "title": "काम की जानकारी: ऑनलाइन ठगी से बचें",
+    "caption": "ऑनलाइन ठगी से बचें\nOTP, PIN, पासवर्ड किसी को न बताएँ, बैंक भी नहीं माँगता।\nपैसा पाने के लिए कभी PIN डालने की ज़रूरत नहीं होती।\nलॉटरी, KYC या बिजली कटने वाले मैसेज के लिंक न खोलें।\nठगी हो जाए तो तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर शिकायत करें।\n\nस्रोत: cybercrime.gov.in\n\n#काम_की_बात #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-21/2026-12-27-shaam.jpg"
+  }
+]
