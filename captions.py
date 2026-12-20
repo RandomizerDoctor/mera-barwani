@@ -9,6 +9,9 @@ HASHTAGS = {"mandi": "#मंडी_भाव #बड़वानी #Barwani #�
             "jagah": "#घूमने_की_जगह #बड़वानी #Barwani #MPTourism", "tyohar": "#त्योहार #बड़वानी #Barwani",
             "quiz": "#बड़वानी_GK #Barwani #क्विज़", "jankari": "#काम_की_बात #बड़वानी #Barwani"}
 
+# added to every post so people around Barwani find the page
+LOCAL_TAGS = ["#बड़वानी", "#Barwani", "#BarwaniMP", "#निमाड़", "#Nimar", "#Sendhwa", "#MadhyaPradesh"]
+
 SYSTEM = (
     "You write short Instagram captions in simple Hindi (Devanagari) for a local information page "
     "about Barwani district, Madhya Pradesh. Use only the facts given. Never add a number, date, name, "
@@ -74,4 +77,6 @@ def caption(post, model):
         sig = f"\n\n{post['signature']}" if post.get("signature") else "\n"
         cap += f"{sig}\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।"
     credit = f"\n\nस्रोत: {post['source']}" if post.get("source") else ""
-    return f"{cap}{credit}\n\n{HASHTAGS[post['category']]}"
+    tags = HASHTAGS[post["category"]].split()
+    tags += [t for t in LOCAL_TAGS if t not in tags]
+    return f"{cap}{credit}\n\n{' '.join(tags)}"

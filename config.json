@@ -29,5 +29,8 @@
   "doctor_signature": "",
   "mandi_min_rows": 4,
   "ig_user_id": "17841473760035150",
-  "public_base_url": "https://randomizerdoctor.github.io/mera-barwani"
+  "public_base_url": "https://randomizerdoctor.github.io/mera-barwani",
+  "post_as": "picture",
+  "reel_seconds": 10,
+  "reel_location_id": ""
 }

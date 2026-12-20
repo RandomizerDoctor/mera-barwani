@@ -7,6 +7,7 @@
   python run.py plan [--date YYYY-MM-DD]      plan the next Mon-Sun (or the week of --date) and open one review issue
   python run.py post --slot SLOT [--date ...] post one slot (weather, subah, dopahar, shaam) if the week is approved
   python run.py plan --dry --date ...         draw the week's cards locally, no git, no issue
+  python run.py reeltest [--card plan/...jpg] make a reel and have Instagram process it, posts nothing
 """
 import argparse
 import datetime as dt
@@ -199,14 +200,13 @@ def cmd_post(cfg, day, slot):
             rec["caption"] = cap
             git_save(f"{rec['kind']} card for {day}")
             url = f"{base_url(cfg)}/{os.path.relpath(img, os.path.join(HERE, 'docs'))}"
-        if not publish.wait_for_public(url):
-            sys.exit(f"Image is not public yet at {url}")
-        media_id = publish.publish_image((os.environ.get("IG_USER_ID") or cfg.get("ig_user_id")),
-                                         os.environ["IG_ACCESS_TOKEN"], url, cap, cfg["instagram_api_version"])
+        local = os.path.join(HERE, "docs", rec["image_path"]) if rec["kind"] == "bank" else img
+        media_id, fmt = send(cfg, local, url, cap, f"{day.isoformat()}-{slot}")
         rec["media_id"] = media_id
+        rec["format"] = fmt
         if rec.pop("pending_sig", None):
             rec["data_sig"] = json.dumps(post["facts"]["rows"], ensure_ascii=False)
-        review.comment(issue["number"], f"Posted `{review.key(rec)}` {rec['title']} (media id {media_id}).")
+        review.comment(issue["number"], f"Posted `{review.key(rec)}` {rec['title']} as a {fmt} (media id {media_id}).")
         print(f"Published {review.key(rec)}: {media_id}")
     finally:
         with open(path, "w", encoding="utf-8") as fh:
@@ -215,6 +215,60 @@ def cmd_post(cfg, day, slot):
         if day.weekday() == 6 and slot == "shaam" and issue is not None:
             done = sum(1 for r in records if r.get("media_id"))
             review.close_with_comment(issue["number"], f"Week over: {done} of {len(records)} posts went out.")
+
+
+def _ig(cfg):
+    return (os.environ.get("IG_USER_ID") or cfg.get("ig_user_id")), os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_version"]
+
+
+def _reel_file(cfg, card_path, name):
+    """Make the reel, push it so GitHub Pages serves it, and return (local path, public url)."""
+    import publish
+    import reel
+    rel = os.path.join("reels", f"{name}.mp4")
+    mp4 = os.path.join(HERE, "docs", rel)
+    os.makedirs(os.path.dirname(mp4), exist_ok=True)
+    reel.make_reel(card_path, mp4, cfg.get("reel_seconds", 10), name)
+    git_save(f"Reel {name}")
+    vurl = f"{base_url(cfg)}/{rel}"
+    if not publish.wait_for_public(vurl):
+        raise RuntimeError(f"Reel is not public yet at {vurl}")
+    return mp4, vurl
+
+
+def send(cfg, card_path, image_url, cap, name):
+    """Post as a Reel when config says so; if anything goes wrong before publishing, post the
+    picture instead so the slot isn't lost. Returns (media id, "reel" or "picture")."""
+    import publish
+    ig, tok, ver = _ig(cfg)
+    if cfg.get("post_as") == "reel":
+        container = None
+        try:
+            mp4, vurl = _reel_file(cfg, card_path, name)
+            container = publish.reel_container(ig, tok, vurl, cap, ver, cfg.get("reel_location_id") or None)
+        except Exception as exc:
+            print(f"Reel failed before publishing ({exc}); posting the picture instead.")
+        if container:
+            media_id = publish.publish_container(ig, tok, container, ver)
+            os.remove(mp4)   # Instagram has its copy; keep the site small
+            return media_id, "reel"
+    if not publish.wait_for_public(image_url):
+        sys.exit(f"Image is not public yet at {image_url}")
+    return publish.publish_image(ig, tok, image_url, cap, ver), "picture"
+
+
+def cmd_reeltest(cfg, card_rel):
+    """End-to-end Reel test that posts nothing: make a reel from a card, upload it to Instagram as
+    an unpublished container, wait for Instagram to finish processing, then stop."""
+    import publish
+    ig, tok, ver = _ig(cfg)
+    card = os.path.join(HERE, "docs", card_rel)
+    mp4, vurl = _reel_file(cfg, card, "test-" + os.path.splitext(os.path.basename(card))[0])
+    print(f"Reel is public at {vurl} ({os.path.getsize(mp4)} bytes)")
+    container = publish.reel_container(ig, tok, vurl, "test, not published", ver, cfg.get("reel_location_id") or None)
+    print(f"Instagram processed the reel (container {container}). NOT published; it expires by itself.")
+    os.remove(mp4)
+    git_save("Remove test reel")
 
 
 def cmd_oneoff(cfg, day, bank_id):
@@ -232,9 +286,8 @@ def cmd_oneoff(cfg, day, bank_id):
     url = f"{base_url(cfg)}/{os.path.relpath(img, os.path.join(HERE, 'docs'))}"
     if not publish.wait_for_public(url):
         sys.exit(f"Image is not public yet at {url}")
-    media_id = publish.publish_image((os.environ.get("IG_USER_ID") or cfg.get("ig_user_id")),
-                                     os.environ["IG_ACCESS_TOKEN"], url, cap, cfg["instagram_api_version"])
-    print(f"Published one-off {bank_id}: {media_id}")
+    media_id, fmt = send(cfg, img, url, cap, f"{day.isoformat()}-{bank_id}")
+    print(f"Published one-off {bank_id} as a {fmt}: {media_id}")
     try:
         print("Permalink:", publish.permalink(media_id, os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_version"]))
     except Exception as exc:
@@ -243,7 +296,8 @@ def cmd_oneoff(cfg, day, bank_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post", "oneoff"])
+    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post", "oneoff", "reeltest"])
+    ap.add_argument("--card", help="for reeltest: card image path under docs/")
     ap.add_argument("--bank-id")
     ap.add_argument("--date")
     ap.add_argument("--slot", choices=list(posts.SLOTS))
@@ -255,6 +309,9 @@ def main():
         # with no date: the coming Monday (run on Sunday evening); with a date: that date's week
         monday = day - dt.timedelta(days=day.weekday()) if args.date else day + dt.timedelta(days=7 - day.weekday())
         cmd_plan(cfg, monday, args.dry)
+        return
+    if args.command == "reeltest":
+        cmd_reeltest(cfg, args.card or "plan/2026-12-14/2026-12-17-subah.jpg")
         return
     if args.command == "oneoff":
         cmd_oneoff(cfg, day, args.bank_id)

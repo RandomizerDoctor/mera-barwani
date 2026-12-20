@@ -76,6 +76,42 @@ def publish_image(ig_user_id, token, image_url, caption, version="v23.0"):
     return r.json()["id"]
 
 
+def reel_container(ig_user_id, token, video_url, caption, version="v23.0", location_id=None):
+    """Upload a Reel and wait until Instagram has processed it. Returns the container id.
+    Nothing is public until publish_container() is called on it."""
+    token = clean(token)
+    BASE = base_for(token)
+    ig_user_id = ig_user_id or my_user_id(token, version)
+    data = {"media_type": "REELS", "video_url": video_url, "caption": caption,
+            "share_to_feed": "true", "thumb_offset": "1000", "access_token": token}
+    if location_id:
+        data["location_id"] = location_id
+    r = requests.post(f"{BASE}/{version}/{ig_user_id}/media", timeout=60, data=data)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram refused the reel: {r.text[:500]}")
+    container = r.json()["id"]
+    for _ in range(40):                       # video takes longer than a picture; up to ~6 min
+        s = requests.get(f"{BASE}/{version}/{container}", timeout=30,
+                         params={"fields": "status_code,status", "access_token": token}).json()
+        if s.get("status_code") == "FINISHED":
+            return container
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the reel: {s}")
+        time.sleep(9)
+    raise RuntimeError("Instagram was still processing the reel after 6 minutes")
+
+
+def publish_container(ig_user_id, token, container, version="v23.0"):
+    token = clean(token)
+    BASE = base_for(token)
+    ig_user_id = ig_user_id or my_user_id(token, version)
+    r = requests.post(f"{BASE}/{version}/{ig_user_id}/media_publish", timeout=60,
+                      data={"creation_id": container, "access_token": token})
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram refused to publish: {r.text[:500]}")
+    return r.json()["id"]
+
+
 def permalink(media_id, token, version="v23.0"):
     token = clean(token)
     r = requests.get(f"{base_for(token)}/{version}/{media_id}", timeout=30,
