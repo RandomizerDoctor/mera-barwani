@@ -1,0 +1,222 @@
+[
+  {
+    "date": "2026-12-28",
+    "slot": "weather",
+    "time": "8:00 AM",
+    "kind": "mausam",
+    "category": "mausam",
+    "title": "मौसम: 7 दिन का पूर्वानुमान (live data)"
+  },
+  {
+    "date": "2026-12-28",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jagah",
+    "bank_id": "sendhwa-kila",
+    "title": "बड़वानी की जगहें: सेंधवा का किला",
+    "caption": "सेंधवा का किला\nकरीब 40 एकड़ में फैला चौकोर किला।\nहोलकर राज्य की सीमा चौकी रहा।\n1818 की मंदसौर संधि के बाद अंग्रेज़ों के पास गया।\nआज राज्य संरक्षित स्मारक है।\n\nस्रोत: स्थानीय इतिहास लेख\n\n#घूमने_की_जगह #बड़वानी #Barwani #MPTourism #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "Only one source (a blog) for the 40 acres, Holkar and 1818 lines. Untick it if you are not sure.",
+    "image_path": "plan/2026-12-28/2026-12-28-subah.jpg"
+  },
+  {
+    "date": "2026-12-28",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "sehat",
+    "bank_id": "keetnashak",
+    "title": "डॉक्टर की सलाह: कीटनाशक छिड़कते समय",
+    "caption": "कीटनाशक छिड़कते समय\nदस्ताने, मास्क और पूरी बाँह के कपड़े पहनें।\nहवा की दिशा में छिड़काव करें, उल्टी दिशा में नहीं।\nछिड़काव के बीच न खाएँ, न पिएँ, न बीड़ी पिएँ।\nबाद में नहाएँ, कपड़े अलग धोएँ, डिब्बे बच्चों से दूर रखें।\nचक्कर, उल्टी या ज़्यादा पसीना हो तो 108, डिब्बा साथ ले जाएँ।\n\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।\n\n#सेहत #डॉक्टर_की_सलाह #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "image_path": "plan/2026-12-28/2026-12-28-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-28",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "itihas",
+    "bank_id": "bhima-nayak",
+    "title": "बड़वानी का इतिहास: शहीद भीमा नायक",
+    "caption": "शहीद भीमा नायक\n\"निमाड़ के रॉबिन हुड\"\n1840 में बड़वानी क्षेत्र में जन्म, भील समुदाय के वीर नायक।\n1857 की क्रांति में अंग्रेज़ों से लोहा लिया, तात्या टोपे से मिले।\nपकड़े जाने के बाद अंडमान (कालापानी) भेजे गए।\n29 दिसंबर 1876 को पोर्ट ब्लेयर में शहादत।\nधाबा बावड़ी (बड़वानी) में उनका स्मारक है।\n\nस्रोत: Wikipedia: Bhima Nayak\n\n#इतिहास #बड़वानी #Barwani #निमाड़ #BarwaniMP #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2026-12-29-subah.jpg"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-vansh",
+    "title": "बड़वानी GK: बड़वानी रियासत पर किस वंश का राज था?",
+    "caption": "आज का सवाल\nबड़वानी रियासत पर किस वंश का राज था?\nA) सिसोदिया\nB) होलकर\nC) सिंधिया\nD) परमार\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: A) सिसोदिया\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2026-12-29-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jankari",
+    "bank_id": "boliyan",
+    "title": "काम की जानकारी: बड़वानी की बोलियाँ",
+    "caption": "बड़वानी की बोलियाँ\nमातृभाषा, जनगणना 2011\nबारेली: 49.6%\nनिमाड़ी: 23.8%\nहिंदी: 9.7%\nभिलाली: 5.0%\nभीली: 3.8%\nखानदेशी: 2.1%\n\nस्रोत: Wikipedia: Barwani district (Census 2011)\n\n#काम_की_बात #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2026-12-30-subah.jpg"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "sehat",
+    "bank_id": "bp-sugar",
+    "title": "डॉक्टर की सलाह: 30 के बाद BP और शुगर जाँच",
+    "caption": "30 के बाद BP और शुगर जाँच\n30 साल के बाद साल में एक बार BP और शुगर जाँचें, लक्षण न हों तब भी।\nजाँच नज़दीकी सरकारी अस्पताल में मुफ़्त।\nनमक और तेल कम, रोज़ 30 मिनट पैदल चलें।\nतंबाकू, गुटखा और शराब छोड़ें।\nदवा शुरू हो तो अपने मन से बंद न करें।\n\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।\n\n#सेहत #डॉक्टर_की_सलाह #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "image_path": "plan/2026-12-28/2026-12-30-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-30",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "weather",
+    "time": "8:00 AM",
+    "kind": "mausam",
+    "category": "mausam",
+    "title": "मौसम: 7 दिन का पूर्वानुमान (live data)"
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jagah",
+    "bank_id": "tehsil",
+    "title": "बड़वानी की जगहें: ज़िले की 9 तहसीलें",
+    "caption": "ज़िले की 9 तहसीलें\nबड़वानी, ठीकरी, राजपुर\nसेंधवा, पानसेमल, निवाली\nअंजड़, पाटी, वरला\nविकासखंड (ब्लॉक): 7\n\nस्रोत: Wikipedia: Barwani district\n\n#घूमने_की_जगह #बड़वानी #Barwani #MPTourism #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "Tehsil list is from Wikipedia; check it is current.",
+    "image_path": "plan/2026-12-28/2026-12-31-subah.jpg"
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-kapas",
+    "title": "बड़वानी GK: सेंधवा किस फसल की जिनिंग के लिए जाना जाता है?",
+    "caption": "आज का सवाल\nसेंधवा किस फसल की जिनिंग के लिए जाना जाता है?\nA) गेहूं\nB) कपास\nC) सोयाबीन\nD) गन्ना\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: B) कपास\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2026-12-31-dopahar.jpg"
+  },
+  {
+    "date": "2026-12-31",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "tyohar",
+    "bank_id": "naya-saal",
+    "title": "त्योहार और मेले: नया साल 2027 मुबारक",
+    "caption": "नया साल 2027 मुबारक\nइस साल एक अच्छी आदत शुरू करें।\nदोपहिया पर हेलमेट, कार में सीट बेल्ट।\nजश्न के बाद नशे में गाड़ी न चलाएँ।\nअपने गाँव-शहर की अच्छी बात हमें कमेंट में बताएँ।\n\n#त्योहार #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2027-01-01-subah.jpg"
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "sehat",
+    "bank_id": "garbhavastha",
+    "title": "डॉक्टर की सलाह: गर्भावस्था में ध्यान रखें",
+    "caption": "गर्भावस्था में ध्यान रखें\nपहले 3 महीने में ही पंजीयन कराएँ, कम से कम 4 जाँचें।\nआयरन और कैल्शियम की गोली रोज़ लें।\nटिटनेस (Td) का टीका लगवाएँ।\nडिलीवरी अस्पताल में ही कराएँ, 108 पर मुफ़्त गाड़ी।\nखून आना, सूजन, तेज़ सिरदर्द या धुंधला दिखे तो तुरंत अस्पताल।\n\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।\n\n#सेहत #डॉक्टर_की_सलाह #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "image_path": "plan/2026-12-28/2027-01-01-dopahar.jpg"
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2027-01-02",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "jankari",
+    "bank_id": "aur-number",
+    "title": "काम की जानकारी: और काम के नंबर",
+    "caption": "और काम के नंबर\n14416: टेली-मानस, तनाव, घबराहट, उदासी में बात करें, मुफ़्त\n14567: बुज़ुर्गों की हेल्पलाइन (एल्डरलाइन)\n1800-11-2356: तंबाकू छोड़ने में मदद\n1800-180-1551: किसान कॉल सेंटर\n\nस्रोत: भारत सरकार की हेल्पलाइन\n\n#काम_की_बात #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": "14567 and 1800-11-2356 are from my own knowledge, not a page I read today. Call each once or untick.",
+    "image_path": "plan/2026-12-28/2027-01-02-subah.jpg"
+  },
+  {
+    "date": "2027-01-02",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-1930",
+    "title": "बड़वानी GK: ऑनलाइन ठगी होने पर किस नंबर पर कॉल करें?",
+    "caption": "आज का सवाल\nऑनलाइन ठगी होने पर किस नंबर पर कॉल करें?\nA) 100\nB) 108\nC) 1930\nD) 1098\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: C) 1930\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2027-01-02-dopahar.jpg"
+  },
+  {
+    "date": "2027-01-02",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "mandi",
+    "category": "mandi",
+    "title": "मंडी भाव (live data)"
+  },
+  {
+    "date": "2027-01-03",
+    "slot": "dopahar",
+    "time": "1:00 PM",
+    "kind": "bank",
+    "category": "quiz",
+    "bank_id": "q-parvat",
+    "title": "बड़वानी GK: बड़वानी ज़िले के दक्षिण में कौन सी पर्वत श्रृंखला है?",
+    "caption": "आज का सवाल\nबड़वानी ज़िले के दक्षिण में कौन सी पर्वत श्रृंखला है?\nA) अरावली\nB) सतपुड़ा\nC) विंध्याचल\nD) नीलगिरी\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: B) सतपुड़ा\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2027-01-03-dopahar.jpg"
+  }
+]

@@ -96,7 +96,7 @@
     "closing": "इतिहास को सहेजें।",
     "source": "स्थानीय इतिहास लेख",
     "check": "Only one source (a blog) for the 40 acres, Holkar and 1818 lines. Untick it if you are not sure.",
-    "used_on": null
+    "used_on": "2026-12-28"
   },
   {
     "id": "tehsil",
@@ -111,6 +111,6 @@
     "closing": "आप किस तहसील से हैं?",
     "source": "Wikipedia: Barwani district",
     "check": "Tehsil list is from Wikipedia; check it is current.",
-    "used_on": null
+    "used_on": "2026-12-31"
   }
 ]
