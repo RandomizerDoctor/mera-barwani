@@ -342,13 +342,14 @@ def main():
     if args.command == "audio":
         import publish
         ig, tok, ver = _ig(cfg)
-        try:
-            items = publish.trending_audio(ig, tok, ver)
-            print(f"Instagram offers {len(items)} trending tracks to this app. First few:")
-            for a in items[:5]:
-                print(" -", a.get("title"), "|", a.get("display_artist"), "|", a.get("duration_in_ms"))
-        except Exception as exc:
-            print(f"Audio search not available: {exc}")
+        for kind, q in (("music", None), ("music", "hindi"), ("music", "lofi"), ("original_sound", None)):
+            try:
+                items = publish.trending_audio(ig, tok, ver, q, kind)
+                print(f"{kind} {q or 'trending'}: {len(items)} tracks")
+                for a in items[:3]:
+                    print(" -", a.get("title"), "|", a.get("display_artist"), "|", a.get("duration_in_ms"))
+            except Exception as exc:
+                print(f"{kind} {q}: not available: {exc}")
         return
     if args.command == "discover":
         import publish
