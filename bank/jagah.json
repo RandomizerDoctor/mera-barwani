@@ -10,7 +10,8 @@
       "हर साल पौष पूर्णिमा पर मेला लगता है।"
     ],
     "closing": "कभी गए हैं? कमेंट में बताइए।",
-    "source": "Wikipedia: Bawangaja"
+    "source": "Wikipedia: Bawangaja",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "narmada",
@@ -50,7 +51,8 @@
       "शहर नर्मदा के दक्षिणी किनारे पर, समुद्र तल से करीब 178 मीटर ऊँचा।"
     ],
     "closing": "अपने शहर पर गर्व है!",
-    "source": "barwani.nic.in, Wikipedia"
+    "source": "barwani.nic.in, Wikipedia",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "sendhwa-shahar",
@@ -64,7 +66,8 @@
     ],
     "closing": "सेंधवा वाले, हाथ उठाओ!",
     "source": "Wikipedia: Barwani district",
-    "check": "Bhawargarh fort name and 16 km come from Wikipedia only."
+    "check": "Bhawargarh fort name and 16 km come from Wikipedia only.",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "shahar-ghumen",
@@ -77,7 +80,8 @@
       "नर्मदा किनारे शाम की सैर"
     ],
     "closing": "आपकी पसंदीदा जगह कौन सी?",
-    "source": "Wikipedia: Barwani"
+    "source": "Wikipedia: Barwani",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "sendhwa-kila",

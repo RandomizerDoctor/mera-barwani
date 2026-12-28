@@ -105,6 +105,11 @@ def open_week_issue(monday, records, base_url):
     return r.json()["number"]
 
 
+def add_label(number, name):
+    requests.post(f"{API}/repos/{_repo()}/issues/{number}/labels", headers=_h(), timeout=30,
+                  json={"labels": [name]}).raise_for_status()
+
+
 def find_week_issue(monday):
     r = requests.get(f"{API}/repos/{_repo()}/issues", headers=_h(), timeout=30,
                      params={"labels": "post", "state": "open", "per_page": 50})

@@ -11,7 +11,8 @@
       "काटते ही घाव साबुन-पानी से 15 मिनट धोएँ, उसी दिन टीका लगवाएँ।"
     ],
     "closing": "शेयर करें, गलतफहमी दूर करें!",
-    "check": "HEALTH TIP: health advice. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "s-thand-pani",
@@ -25,7 +26,8 @@
       "गुनगुना पानी भी उतना ही अच्छा है।"
     ],
     "closing": "शेयर करें, गलतफहमी दूर करें!",
-    "check": "HEALTH TIP: health advice. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "s-antibiotic",
@@ -39,6 +41,7 @@
       "डॉक्टर की सलाह के बिना एंटीबायोटिक न लें।"
     ],
     "closing": "शेयर करें, गलतफहमी दूर करें!",
-    "check": "HEALTH TIP: health advice. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "preapproved": "2026-12-28"
   }
 ]

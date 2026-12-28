@@ -11,7 +11,8 @@
       "BP, शुगर, दिल की दवा ठंड में भी रोज़ समय पर लें।",
       "बंद कमरे में अंगीठी या कोयला जलाकर न सोएँ, धुआँ जानलेवा हो सकता है।",
       "सीने में दर्द या साँस फूले तो तुरंत अस्पताल जाएँ, 108 पर कॉल करें।"
-    ]
+    ],
+    "preapproved": "2026-12-28"
   },
   {
     "id": "ors",
@@ -53,7 +54,8 @@
       "इलाज के दौरान निक्षय पोषण योजना से ₹1000 हर महीने।"
     ],
     "source": "स्वास्थ्य मंत्रालय (निक्षय पोषण)",
-    "check": "HEALTH TIP: health advice. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "sickle-cell",
@@ -66,7 +68,8 @@
       "खूब पानी पिएँ, ठंड से बचें, बुखार हो तो तुरंत डॉक्टर।",
       "शादी से पहले दोनों की जाँच बच्चों को बचा सकती है।"
     ],
-    "check": "HEALTH TIP: health advice. Check every line. Check that free sickle cell testing is available at your local government hospitals."
+    "check": "HEALTH TIP: health advice. Check every line. Check that free sickle cell testing is available at your local government hospitals.",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "anemia",
@@ -78,7 +81,8 @@
       "गर्भवती महिलाएँ और किशोरियाँ आयरन की गोली अस्पताल या आँगनवाड़ी से लें।",
       "खाने के साथ चाय न पिएँ, एक घंटा रुकें।"
     ],
-    "check": "HEALTH TIP: health advice. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "keetnashak",
@@ -134,7 +138,8 @@
       "बहुत सुस्त रहना या झटके आना।",
       "इनमें से कुछ भी दिखे तो तुरंत अस्पताल ले जाएँ।"
     ],
-    "check": "HEALTH TIP: health advice. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "preapproved": "2026-12-28"
   },
   {
     "id": "saanp-kate",
@@ -148,6 +153,7 @@
       "घाव न काटें, न चूसें, कसकर पट्टी न बाँधें।",
       "108 पर कॉल करें, सीधे अस्पताल जाएँ। झाड़-फूँक में समय न गँवाएँ।"
     ],
-    "check": "HEALTH TIP: health advice. Check every line."
+    "check": "HEALTH TIP: health advice. Check every line.",
+    "preapproved": "2026-12-28"
   }
 ]

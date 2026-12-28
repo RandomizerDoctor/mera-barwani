@@ -150,6 +150,15 @@ def cmd_plan(cfg, monday, dry=False):
         import publish
         publish.wait_for_public(f"{base_url(cfg)}/{first['image_path']}")
     n = review.open_week_issue(monday, records, base_url(cfg))
+    # On 28 Dec he approved every card then in the bank ("Approve all the post in the bank").
+    # A week made only of those cards (plus live weather/mandi) is approved by itself;
+    # any newer card means the week waits for his label as usual.
+    bank = {b["id"]: b for b in posts.load_bank()}
+    ids = [r["bank_id"] for r in records if r["kind"] == "bank"]
+    if ids and all(bank.get(i, {}).get("preapproved") for i in ids):
+        review.add_label(n, "approved")
+        review.comment(n, "Approved automatically: every card this week was in the bank you approved on "
+                          "28 Dec. To skip one, untick it; to stop the week, remove the label.")
     if sum(left.values()) < 20:
         review.comment(n, f"Heads-up: the content bank is running low ({left}). Ask Claude to write more.")
     print(f"Opened issue #{n}")
