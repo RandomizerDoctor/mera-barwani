@@ -190,6 +190,8 @@ def cmd_post(cfg, day, slot):
         if rec["kind"] == "bank":
             url = f"{base_url(cfg)}/{rec['image_path']}"
             cap = rec["caption"]
+            item = next((b for b in posts.load_bank() if b["id"] == rec["bank_id"]), None)
+            post = posts.bank_post(item, cfg, day) if item else None
         else:
             post = posts.mandi_post(cfg, day) if rec["kind"] == "mandi" else posts.weather_post(cfg, day)
             if post is None:
@@ -210,7 +212,7 @@ def cmd_post(cfg, day, slot):
             git_save(f"{rec['kind']} card for {day}")
             url = f"{base_url(cfg)}/{os.path.relpath(img, os.path.join(HERE, 'docs'))}"
         local = os.path.join(HERE, "docs", rec["image_path"]) if rec["kind"] == "bank" else img
-        media_id, fmt = send(cfg, local, url, cap, f"{day.isoformat()}-{slot}")
+        media_id, fmt = send(cfg, local, url, cap, f"{day.isoformat()}-{slot}", post)
         rec["media_id"] = media_id
         rec["format"] = fmt
         if rec.pop("pending_sig", None):
@@ -230,14 +232,19 @@ def _ig(cfg):
     return (os.environ.get("IG_USER_ID") or cfg.get("ig_user_id")), os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_version"]
 
 
-def _reel_file(cfg, card_path, name):
-    """Make the reel, push it so GitHub Pages serves it, and return (local path, public url)."""
+def _reel_file(cfg, card_path, name, post=None):
+    """Make the reel (animated if a post is given, else the card with a slow zoom), push it so
+    GitHub Pages serves it, and return (local path, public url)."""
     import publish
     import reel
     rel = os.path.join("reels", f"{name}.mp4")
     mp4 = os.path.join(HERE, "docs", rel)
     os.makedirs(os.path.dirname(mp4), exist_ok=True)
-    reel.make_reel(card_path, mp4, cfg.get("reel_seconds", 10), name)
+    if post is not None:
+        import motion
+        motion.make_for_post(post, mp4, name)
+    else:
+        reel.make_reel(card_path, mp4, cfg.get("reel_seconds", 10), name)
     git_save(f"Reel {name}")
     vurl = f"{base_url(cfg)}/{rel}"
     if not publish.wait_for_public(vurl):
@@ -245,34 +252,46 @@ def _reel_file(cfg, card_path, name):
     return mp4, vurl
 
 
-def send(cfg, card_path, image_url, cap, name):
-    """Post as a Reel when config says so; if anything goes wrong before publishing, post the
-    picture instead so the slot isn't lost. Returns (media id, "reel" or "picture")."""
+def fmt_for(cfg, post):
+    """His call on 28 Dec: some posts as motion reels, some as plain pictures."""
+    if cfg.get("post_as") == "mixed":
+        return "motion" if post and post["category"] in cfg.get("motion_categories", []) else "picture"
+    return cfg.get("post_as", "picture")
+
+
+def send(cfg, card_path, image_url, cap, name, post=None):
+    """Post as a motion reel, a zoom reel or a picture (see fmt_for). If a reel fails before
+    publishing, post the picture instead so the slot isn't lost. Returns (media id, format)."""
     import publish
     ig, tok, ver = _ig(cfg)
-    if cfg.get("post_as") == "reel":
+    fmt = fmt_for(cfg, post)
+    if fmt in ("reel", "motion"):
         container = None
         try:
-            mp4, vurl = _reel_file(cfg, card_path, name)
+            mp4, vurl = _reel_file(cfg, card_path, name, post if fmt == "motion" else None)
             container = publish.reel_container(ig, tok, vurl, cap, ver, cfg.get("reel_location_id") or None)
         except Exception as exc:
             print(f"Reel failed before publishing ({exc}); posting the picture instead.")
         if container:
             media_id = publish.publish_container(ig, tok, container, ver)
             os.remove(mp4)   # Instagram has its copy; keep the site small
-            return media_id, "reel"
+            return media_id, fmt
     if not publish.wait_for_public(image_url):
         sys.exit(f"Image is not public yet at {image_url}")
     return publish.publish_image(ig, tok, image_url, cap, ver), "picture"
 
 
-def cmd_reeltest(cfg, card_rel):
-    """End-to-end Reel test that posts nothing: make a reel from a card, upload it to Instagram as
-    an unpublished container, wait for Instagram to finish processing, then stop."""
+def cmd_reeltest(cfg, card_rel, bank_id=None):
+    """End-to-end Reel test that posts nothing: make a reel (animated if a bank id is given),
+    upload it to Instagram as an unpublished container, wait for Instagram to process it, stop."""
     import publish
     ig, tok, ver = _ig(cfg)
     card = os.path.join(HERE, "docs", card_rel)
-    mp4, vurl = _reel_file(cfg, card, "test-" + os.path.splitext(os.path.basename(card))[0])
+    post = None
+    if bank_id:
+        item = next(b for b in posts.load_bank() if b["id"] == bank_id)
+        post = posts.bank_post(item, cfg, today_ist(cfg))
+    mp4, vurl = _reel_file(cfg, card, "test-" + (bank_id or os.path.splitext(os.path.basename(card))[0]), post)
     print(f"Reel is public at {vurl} ({os.path.getsize(mp4)} bytes)")
     container = publish.reel_container(ig, tok, vurl, "test, not published", ver, cfg.get("reel_location_id") or None)
     print(f"Instagram processed the reel (container {container}). NOT published; it expires by itself.")
@@ -295,7 +314,7 @@ def cmd_oneoff(cfg, day, bank_id):
     url = f"{base_url(cfg)}/{os.path.relpath(img, os.path.join(HERE, 'docs'))}"
     if not publish.wait_for_public(url):
         sys.exit(f"Image is not public yet at {url}")
-    media_id, fmt = send(cfg, img, url, cap, f"{day.isoformat()}-{bank_id}")
+    media_id, fmt = send(cfg, img, url, cap, f"{day.isoformat()}-{bank_id}", post)
     print(f"Published one-off {bank_id} as a {fmt}: {media_id}")
     try:
         print("Permalink:", publish.permalink(media_id, os.environ["IG_ACCESS_TOKEN"], cfg["instagram_api_version"]))
@@ -320,7 +339,7 @@ def main():
         cmd_plan(cfg, monday, args.dry)
         return
     if args.command == "reeltest":
-        cmd_reeltest(cfg, args.card or "plan/2026-12-14/2026-12-17-subah.jpg")
+        cmd_reeltest(cfg, args.card or "plan/2026-12-14/2026-12-17-subah.jpg", args.bank_id)
         return
     if args.command == "oneoff":
         cmd_oneoff(cfg, day, args.bank_id)

@@ -188,15 +188,16 @@ class Bullets(Scene):
 
     def draw(self, c, t, th):
         bg, acc, hi = th
+        top = 560 if len(self.items) <= 3 else 400
         ti = text_img(self.title, 72, hi)
-        paste(c, ti, W / 2, 560 - 60 * (1 - out_cubic(t / 0.4)), 1, clamp(t / 0.3))
-        y = 560 + ti.height / 2 + 90
+        paste(c, ti, W / 2, top - 60 * (1 - out_cubic(t / 0.4)), 1, clamp(t / 0.3))
+        y = top + ti.height / 2 + 80
         for i, it in enumerate(self.items):
             start = BEAT * (1 + 2 * i)
             p = out_cubic((t - start) / 0.35)
             if p <= 0:
                 break
-            ln = text_img(it, 54, "white", maxw=W - 300, align="left")
+            ln = text_img(it, 54 if len(self.items) <= 3 else 50, "white", maxw=W - 300, align="left")
             box = pill(W - 120, ln.height + 50, (255, 255, 255, 34), r=34)
             x = W / 2 + (1 - p) * W
             paste(c, box, x, y + box.height / 2, 1, p)
@@ -207,7 +208,7 @@ class Bullets(Scene):
             paste(c, badge, x - (W - 120) / 2 + 70, y + box.height / 2, out_back((t - start) / 0.4))
             c.alpha_composite(ln, (int(x - (W - 120) / 2 + 130), int(y + 26))) if p > 0.98 else \
                 paste(c, ln, x - (W - 120) / 2 + 130 + ln.width / 2, y + 26 + ln.height / 2, 1, p)
-            y += box.height + 28
+            y += box.height + 22
 
 
 class Stamp(Scene):
@@ -253,12 +254,15 @@ class Table(Scene):
                 target = int(m.group().replace(",", ""))
                 v = int(target * out_cubic((t - start) / 0.7))
                 b = b[:m.start()] + f"{v:,}" + b[m.end():]
-            row = pill(W - 120, 120, (255, 255, 255, 40 if i % 2 else 26), r=28)
+            step = 140 if len(self.rows) <= 6 else 118
+            rh = step - 20
+            fa, fb = (font(54), font(58)) if len(self.rows) <= 6 else (font(46), font(48))
+            row = pill(W - 120, rh, (255, 255, 255, 40 if i % 2 else 26), r=28)
             d = ImageDraw.Draw(row)
-            d.text((40, 30), a, font=font(54), fill="white")
-            d.text((W - 160 - d.textlength(b, font=font(58)), 28), b, font=font(58), fill=hi)
-            paste(c, row, W / 2 - (1 - p) * W, y + 60, 1, p)
-            y += 140
+            d.text((40, (rh - fa.size) // 2 - 4), a, font=fa, fill="white")
+            d.text((W - 160 - d.textlength(b, font=fb), (rh - fb.size) // 2 - 6), b, font=fb, fill=hi)
+            paste(c, row, W / 2 - (1 - p) * W, y + rh / 2, 1, p)
+            y += step
 
 
 class Poll(Scene):
@@ -338,7 +342,7 @@ def music(path, seconds, cuts, seed=0):
 
 
 def make(scenes, theme, out_path, seed=0):
-    th = THEMES.get(theme, THEMES["default"])
+    th = theme if isinstance(theme, tuple) else THEMES.get(theme, THEMES["default"])
     bgk = Background(th[0], seed)
     starts, t0 = [], 0.0
     for s in scenes:
@@ -380,3 +384,54 @@ def make(scenes, theme, out_path, seed=0):
         if p.wait() != 0:
             raise RuntimeError("ffmpeg failed")
     return out_path
+
+
+# ---------- from a post (bank card, mandi or weather) to scenes ----------
+ICONS = {"mandi": "🌾", "mausam": "🌤️", "sehat": "🩺", "sach": "🤔", "yojana": "📢", "aankde": "📊",
+         "poll": "🙋", "quiz": "🧠", "jagah": "📍", "itihas": "📜", "tyohar": "🎉", "jankari": "💡"}
+OUTROS = {"mandi": ["रोज़ शाम 6:30 बजे मंडी भाव", "किसान भाइयों तक शेयर करें"],
+          "mausam": ["हर सोम और गुरु मौसम अपडेट", "खेती की प्लानिंग के लिए शेयर करें"],
+          "sehat": ["सेहत की बातें, हर हफ्ते", "घर वालों को शेयर करें"],
+          "sach": ["शेयर करें, गलतफहमी दूर करें"], "poll": ["दोस्तों को टैग करो", "आपका जवाब कमेंट में"],
+          "quiz": ["जवाब कैप्शन में नीचे है", "दोस्तों से पूछो"],
+          "default": ["बड़वानी की हर काम की बात", "ऐसी जानकारी रोज़", "शेयर करें, सबको पता चले"]}
+HOOKS = {"poll": ["बड़वानी वालों, एक सवाल!", "आप बताओ!"], "quiz": ["बड़वानी GK: जानते हो?", "आज का सवाल!"]}
+
+
+def theme_for(category):
+    import render
+    main, acc = render.THEMES.get(category, ((23, 37, 84), (165, 180, 252)))
+    dark = tuple(int(v * 0.8) for v in main)
+    return (dark, acc, (250, 204, 21))
+
+
+def scenes_for(post, seed=0):
+    rnd = random.Random(seed)
+    cat = post["category"]
+    icon = ICONS.get(cat, "✨")
+    outro = Outro(rnd.choice(OUTROS.get(cat, OUTROS["default"])), beats=4)
+    title = post.get("title") or ""
+    if cat in ("poll", "quiz"):
+        return [Hook(rnd.choice(HOOKS[cat]), icon=icon, beats=3), Poll(post["question"], post["items"]), outro]
+    if cat == "sach":
+        items = list(post["items"])
+        verdict = "झूठ!" if "झूठ" in items[0] else ("सच!" if "सच" in items[0] else None)
+        if verdict:
+            items = items[1:]
+        sc = [Hook(title, icon=icon, sub="सच या झूठ?", beats=4)]
+        if verdict:
+            sc.append(Stamp(verdict, good=verdict == "सच!", beats=3))
+        return sc + [Bullets("सच यह है", items, numbered=True), outro]
+    if post.get("rows"):
+        hook = {"mandi": f"आज बड़वानी मंडी में {post['rows'][0][0]} का भाव?",
+                "mausam": "इस हफ्ते बड़वानी का मौसम कैसा रहेगा?"}.get(cat, title)
+        return [Hook(hook, icon=icon, sub=post.get("date_label") if cat in ("mandi", "mausam") else post.get("subtitle"), beats=4),
+                Table(title, [tuple(r) for r in post["rows"]], sub=post.get("subtitle")), outro]
+    sub = post.get("subtitle") or post.get("date_label") if cat in ("yojana", "tyohar") else post.get("subtitle")
+    return [Hook(title, icon=icon, sub=sub, beats=4),
+            Bullets(post.get("tag") or "", post["items"], numbered=post.get("layout") == "numbered"), outro]
+
+
+def make_for_post(post, out_path, seed_text=""):
+    seed = sum(ord(ch) for ch in seed_text)
+    return make(scenes_for(post, seed), theme_for(post["category"]), out_path, seed)

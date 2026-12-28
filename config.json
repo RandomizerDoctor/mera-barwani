@@ -32,5 +32,13 @@
   "public_base_url": "https://randomizerdoctor.github.io/mera-barwani",
   "post_as": "reel",
   "reel_seconds": 10,
-  "reel_location_id": ""
+  "reel_location_id": "",
+  "motion_categories": [
+    "mandi",
+    "mausam",
+    "sehat",
+    "sach",
+    "poll",
+    "quiz"
+  ]
 }
