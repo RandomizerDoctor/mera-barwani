@@ -14,6 +14,7 @@ on:
       date: {description: "YYYY-MM-DD (optional)", required: false, default: ""}
       slot: {description: "for post: weather, subah, dopahar or shaam", required: false, default: ""}
       bank_id: {description: "for oneoff: the bank card id to post now", required: false, default: ""}
+      users: {description: "for discover: comma-separated Instagram usernames", required: false, default: ""}
 permissions:
   contents: write
   issues: write
@@ -37,7 +38,8 @@ jobs:
             "0 4 * * *")    echo "c=post --slot subah" >> $GITHUB_OUTPUT ;;
             "30 7 * * *")   echo "c=post --slot dopahar" >> $GITHUB_OUTPUT ;;
             "0 13 * * *")   echo "c=post --slot shaam" >> $GITHUB_OUTPUT ;;
-            *) if [ -n "${{ inputs.bank_id }}" ]; then echo "c=${{ inputs.command }} --bank-id ${{ inputs.bank_id }}" >> $GITHUB_OUTPUT;
+            *) if [ -n "${{ inputs.users }}" ]; then echo "c=${{ inputs.command }} --users ${{ inputs.users }}" >> $GITHUB_OUTPUT;
+               elif [ -n "${{ inputs.bank_id }}" ]; then echo "c=${{ inputs.command }} --bank-id ${{ inputs.bank_id }}" >> $GITHUB_OUTPUT;
                elif [ -n "${{ inputs.slot }}" ]; then echo "c=${{ inputs.command }} --slot ${{ inputs.slot }}" >> $GITHUB_OUTPUT;
                else echo "c=${{ inputs.command }}" >> $GITHUB_OUTPUT; fi ;;
           esac
@@ -49,6 +51,10 @@ jobs:
           PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python run.py ${{ steps.cmd.outputs.c }} ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
+      - name: Keep discover results
+        if: inputs.command == 'discover'
+        uses: actions/upload-artifact@v4
+        with: {name: discover, path: out/discover.json, retention-days: 3}
       - name: Keep preview images
         if: steps.cmd.outputs.c == 'preview'
         uses: actions/upload-artifact@v4

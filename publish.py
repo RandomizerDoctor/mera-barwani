@@ -126,3 +126,17 @@ def wait_for_public(url, tries=20):
             return True
         time.sleep(15)
     return False
+
+
+def discover(ig_user_id, token, username, version="v23.0", n=30):
+    """Read-only look at another public business/creator account (Instagram business discovery):
+    followers, post count and its recent posts' type, likes and comments. Changes nothing."""
+    token = clean(token)
+    fields = (f"business_discovery.username({username}){{username,name,followers_count,media_count,"
+              f"media.limit({n}){{media_type,media_product_type,like_count,comments_count,timestamp,caption}}}}")
+    r = requests.get(f"{base_for(token)}/{version}/{ig_user_id}", timeout=60,
+                     params={"fields": fields, "access_token": token})
+    body = r.json()
+    if r.status_code != 200:
+        return {"username": username, "error": body.get("error", {}).get("message", str(body))[:160]}
+    return body["business_discovery"]

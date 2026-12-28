@@ -324,7 +324,8 @@ def cmd_oneoff(cfg, day, bank_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post", "oneoff", "reeltest"])
+    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post", "oneoff", "reeltest", "discover"])
+    ap.add_argument("--users", help="for discover: comma-separated Instagram usernames")
     ap.add_argument("--card", help="for reeltest: card image path under docs/")
     ap.add_argument("--bank-id")
     ap.add_argument("--date")
@@ -337,6 +338,16 @@ def main():
         # with no date: the coming Monday (run on Sunday evening); with a date: that date's week
         monday = day - dt.timedelta(days=day.weekday()) if args.date else day + dt.timedelta(days=7 - day.weekday())
         cmd_plan(cfg, monday, args.dry)
+        return
+    if args.command == "discover":
+        import publish
+        ig, tok, ver = _ig(cfg)
+        out = [publish.discover(ig, tok, u.strip(), ver) for u in (args.users or "").split(",") if u.strip()]
+        os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+        with open(os.path.join(HERE, "out", "discover.json"), "w", encoding="utf-8") as fh:
+            json.dump(out, fh, ensure_ascii=False, indent=1)
+        for a in out:   # short summary only; the detail goes in the run's artifact
+            print(a.get("username"), a.get("followers_count"), a.get("media_count"), a.get("error", ""))
         return
     if args.command == "reeltest":
         cmd_reeltest(cfg, args.card or "plan/2026-12-14/2026-12-17-subah.jpg", args.bank_id)
