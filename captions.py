@@ -9,7 +9,8 @@ HASHTAGS = {"mandi": "#मंडी_भाव #बड़वानी #Barwani #�
             "jagah": "#घूमने_की_जगह #बड़वानी #Barwani #MPTourism", "tyohar": "#त्योहार #बड़वानी #Barwani",
             "quiz": "#बड़वानी_GK #Barwani #क्विज़", "jankari": "#काम_की_बात #बड़वानी #Barwani",
             "sach": "#सच_या_झूठ #सेहत #बड़वानी", "yojana": "#सरकारी_योजना #काम_की_बात #बड़वानी",
-            "aankde": "#बड़वानी_आँकड़े #Barwani", "poll": "#आप_बताओ #बड़वानी #Barwani"}
+            "aankde": "#बड़वानी_आँकड़े #Barwani", "poll": "#आप_बताओ #बड़वानी #Barwani",
+            "video": "#बड़वानी_की_झलक #Barwani #Reels"}
 
 # added to every post so people around Barwani find the page
 LOCAL_TAGS = ["#बड़वानी", "#Barwani", "#BarwaniMP", "#निमाड़", "#Nimar", "#Sendhwa", "#MadhyaPradesh"]

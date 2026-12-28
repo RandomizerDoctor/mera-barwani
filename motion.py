@@ -435,3 +435,75 @@ def scenes_for(post, seed=0):
 def make_for_post(post, out_path, seed_text=""):
     seed = sum(ord(ch) for ch in seed_text)
     return make(scenes_for(post, seed), theme_for(post["category"]), out_path, seed)
+
+
+# ---------- phone clip -> reel: the clip itself, with animated text over it ----------
+def make_clip(post, out_path, seed_text=""):
+    import clips
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.join(here, post["clip"])
+    secs = min(15.0, max(4.0, clips.duration(src)))
+    frames = int(secs * FPS)
+    th = theme_for("jagah")
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-t", str(secs), "-vf",
+                            f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    head = text_img("मेरा बड़वानी", 44, "white")
+    title = text_img(post["title"], 84, "white")
+    items = [text_img(i, 50, "white", maxw=W - 220) for i in post.get("items", [])]
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for y in range(H):   # dark at top and bottom so text reads on any footage
+        a = int(150 * max(0, 1 - y / 520) + 170 * max(0, (y - H * 0.55) / (H * 0.45)))
+        sd.line([(0, y), (W, y)], fill=(0, 0, 0, a))
+    seed = sum(ord(ch) for ch in seed_text)
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "m.wav")
+        music(wav, secs, [], seed)
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+               "-r", str(FPS), "-i", "-", "-i", wav]
+        if clips.has_audio(src):   # keep a little of the real sound under the music
+            cmd += ["-i", src, "-filter_complex",
+                    f"[1:a]volume=0.8[m];[2:a]atrim=0:{secs},volume=0.35[o];[m][o]amix=inputs=2:duration=first[a]",
+                    "-map", "0:v", "-map", "[a]"]
+        else:
+            cmd += ["-map", "0:v", "-map", "1:a"]
+        cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                "-b:a", "128k", "-ar", str(RATE), "-shortest", "-movflags", "+faststart", out_path]
+        enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        size = W * H * 3
+        last = None
+        for f in range(frames):
+            raw = dec.stdout.read(size)
+            if len(raw) < size:
+                if last is None:
+                    break
+                raw = last        # clip shorter than planned: hold the last frame
+            last = raw
+            t = f / FPS
+            c = Image.frombytes("RGB", (W, H), raw).convert("RGBA")
+            c.alpha_composite(shade)
+            c.alpha_composite(head, (50, 60))
+            paste(c, title, W / 2, 330, out_back((t - 0.2) / 0.45), clamp((t - 0.2) / 0.25))
+            y = H - 260 - sum(i.height + 40 for i in items)
+            for k, im in enumerate(items):
+                start = 1.2 + k * 1.2
+                p = out_cubic((t - start) / 0.35)
+                box = pill(W - 120, im.height + 36, (0, 0, 0, 120), r=30)
+                paste(c, box, W / 2 + (1 - p) * W, y + box.height / 2, 1, p)
+                paste(c, im, W / 2 + (1 - p) * W, y + box.height / 2 + 4, 1, p)
+                y += box.height + 22
+            if t > secs - 2.2:   # follow button at the end
+                q = t - (secs - 2.2)
+                btn = pill(560, 130, th[2] + (255,), r=65)
+                tx = text_img("फॉलो करें", 62, (30, 30, 30), shadow=False)
+                btn.alpha_composite(tx, ((560 - tx.width) // 2, (130 - tx.height) // 2 + 8))
+                paste(c, btn, W / 2, H / 2 + 150, out_back(q / 0.4) * (1 + 0.04 * math.sin(q * 9)))
+            ImageDraw.Draw(c).rectangle([0, 0, int(W * t / secs), 12], fill=th[2] + (255,))
+            enc.stdin.write(c.convert("RGB").tobytes())
+        dec.stdout.close()
+        dec.wait()
+        enc.stdin.close()
+        if enc.wait() != 0:
+            raise RuntimeError("ffmpeg failed on the clip")
+    return out_path

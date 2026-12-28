@@ -14,7 +14,8 @@ WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 TAGS = {"mandi": "आज का मंडी भाव", "mausam": "हफ्ते का मौसम", "itihas": "बड़वानी का इतिहास",
         "sehat": "डॉक्टर की सलाह", "jagah": "बड़वानी की जगहें", "tyohar": "त्योहार और मेले",
         "quiz": "बड़वानी GK", "jankari": "काम की जानकारी", "sach": "सच या झूठ?",
-        "yojana": "योजना 1 मिनट में", "aankde": "बड़वानी आँकड़ों में", "poll": "आप बताओ"}
+        "yojana": "योजना 1 मिनट में", "aankde": "बड़वानी आँकड़ों में", "poll": "आप बताओ",
+        "video": "बड़वानी की झलक"}
 CROP_PRIORITY = ["कपास", "गेहूं", "सोयाबीन", "मक्का", "चना", "प्याज", "हरी मिर्च", "टमाटर", "मटर"]
 BANK_DIR = os.path.join(os.path.dirname(__file__), "bank")
 
@@ -96,6 +97,9 @@ def bank_post(item, cfg, day):
         post["closing"] = item.get("closing") or "कमेंट में A, B, C या D लिखें!"
     if item["category"] == "aankde":
         post["layout"] = "table"
+    if item["category"] == "video":
+        post["layout"] = "video"
+        post["clip"] = item["clip"]
     if item["category"] == "sehat":
         if cfg.get("doctor_signature"):
             post["signature"] = cfg["doctor_signature"]
@@ -171,7 +175,7 @@ def plan_week(cfg, monday):
             entries.append((day, "weather", "mausam", None))
         pinned = next((b for b in bank if not b.get("hold") and
                        (b.get("date") == day.isoformat() or b.get("pin_date") == day.strftime("%m-%d"))), None)
-        item = pinned or morning()
+        item = pinned or take(["video"]) or morning()   # his own clips go first, one a day
         if item:
             taken.add(item["id"])
             entries.append((day, "subah", "bank", item))
@@ -191,4 +195,4 @@ def plan_week(cfg, monday):
 
 def bank_left():
     bank = load_bank()
-    return {c: len(_free(bank, [c])) for c in MORNING_CATS + ["sehat", "quiz", "sach", "poll"]}
+    return {c: len(_free(bank, [c])) for c in MORNING_CATS + ["sehat", "quiz", "sach", "poll", "video"]}

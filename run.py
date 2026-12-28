@@ -122,11 +122,20 @@ def cmd_plan(cfg, monday, dry=False):
     outdir = os.path.join(HERE, "docs", "plan", monday.isoformat())
     os.makedirs(outdir, exist_ok=True)
     records = []
+    if not dry:
+        import clips
+        for c in clips.ingest():
+            print(f"New clip in the bank: {c['clip']} as {c['id']}")
     for day, slot, kind, item in posts.plan_week(cfg, monday):
         rec = {"date": day.isoformat(), "slot": slot, "time": posts.SLOTS[slot], "kind": kind}
         if kind == "bank":
             post = posts.bank_post(item, cfg, day)
-            img = render.render(post, cfg, os.path.join(outdir, f"{day.isoformat()}-{slot}.jpg"))
+            out = os.path.join(outdir, f"{day.isoformat()}-{slot}.jpg")
+            if post["category"] == "video":
+                import clips
+                img = clips.preview(post, out)
+            else:
+                img = render.render(post, cfg, out)
             rec.update(category=post["category"], bank_id=item["id"],
                        title=f"{posts.TAGS[post['category']]}: {item.get('question') or post['title']}",
                        caption=captions.caption(post, cfg["claude_model"]), check=item.get("check"),
@@ -242,7 +251,10 @@ def _reel_file(cfg, card_path, name, post=None):
     os.makedirs(os.path.dirname(mp4), exist_ok=True)
     if post is not None:
         import motion
-        motion.make_for_post(post, mp4, name)
+        if post["category"] == "video":
+            motion.make_clip(post, mp4, name)
+        else:
+            motion.make_for_post(post, mp4, name)
     else:
         reel.make_reel(card_path, mp4, cfg.get("reel_seconds", 10), name)
     git_save(f"Reel {name}")
@@ -254,6 +266,8 @@ def _reel_file(cfg, card_path, name, post=None):
 
 def fmt_for(cfg, post):
     """His call on 28 Dec: some posts as motion reels, some as plain pictures."""
+    if post and post["category"] == "video":
+        return "motion"   # a clip is always a reel
     if cfg.get("post_as") == "mixed":
         return "motion" if post and post["category"] in cfg.get("motion_categories", []) else "picture"
     return cfg.get("post_as", "picture")
