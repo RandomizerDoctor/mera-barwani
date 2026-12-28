@@ -324,7 +324,7 @@ def cmd_oneoff(cfg, day, bank_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post", "oneoff", "reeltest", "discover"])
+    ap.add_argument("command", choices=["prepare", "publish", "preview", "check", "plan", "post", "oneoff", "reeltest", "discover", "audio"])
     ap.add_argument("--users", help="for discover: comma-separated Instagram usernames")
     ap.add_argument("--card", help="for reeltest: card image path under docs/")
     ap.add_argument("--bank-id")
@@ -338,6 +338,17 @@ def main():
         # with no date: the coming Monday (run on Sunday evening); with a date: that date's week
         monday = day - dt.timedelta(days=day.weekday()) if args.date else day + dt.timedelta(days=7 - day.weekday())
         cmd_plan(cfg, monday, args.dry)
+        return
+    if args.command == "audio":
+        import publish
+        ig, tok, ver = _ig(cfg)
+        try:
+            items = publish.trending_audio(ig, tok, ver)
+            print(f"Instagram offers {len(items)} trending tracks to this app. First few:")
+            for a in items[:5]:
+                print(" -", a.get("title"), "|", a.get("display_artist"), "|", a.get("duration_in_ms"))
+        except Exception as exc:
+            print(f"Audio search not available: {exc}")
         return
     if args.command == "discover":
         import publish

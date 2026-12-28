@@ -140,3 +140,17 @@ def discover(ig_user_id, token, username, version="v23.0", n=30):
     if r.status_code != 200:
         return {"username": username, "error": body.get("error", {}).get("message", str(body))[:160]}
     return body["business_discovery"]
+
+
+def trending_audio(ig_user_id, token, version="v23.0", query=None, kind="music"):
+    """Read-only: audio that Instagram allows third-party apps to attach to Reels (trending when
+    no query). Returns a list of dicts with audio_id, title, display_artist, duration_in_ms."""
+    token = clean(token)
+    params = {"audio_type": kind, "user_id": ig_user_id, "access_token": token}
+    if query:
+        params["search_query"] = query
+    r = requests.get(f"{FB_BASE}/{version}/ig_audio", params=params, timeout=60)
+    body = r.json()
+    if r.status_code != 200:
+        raise RuntimeError(body.get("error", {}).get("message", str(body))[:200])
+    return body.get("data", [])
