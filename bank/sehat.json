@@ -11,8 +11,7 @@
       "BP, शुगर, दिल की दवा ठंड में भी रोज़ समय पर लें।",
       "बंद कमरे में अंगीठी या कोयला जलाकर न सोएँ, धुआँ जानलेवा हो सकता है।",
       "सीने में दर्द या साँस फूले तो तुरंत अस्पताल जाएँ, 108 पर कॉल करें।"
-    ],
-    "used_on": "2026-12-14"
+    ]
   },
   {
     "id": "ors",
@@ -54,7 +53,6 @@
       "इलाज के दौरान निक्षय पोषण योजना से ₹1000 हर महीने।"
     ],
     "source": "स्वास्थ्य मंत्रालय (निक्षय पोषण)",
-    "used_on": "2026-12-21",
     "check": "HEALTH TIP: health advice. Check every line."
   },
   {
@@ -68,8 +66,7 @@
       "खूब पानी पिएँ, ठंड से बचें, बुखार हो तो तुरंत डॉक्टर।",
       "शादी से पहले दोनों की जाँच बच्चों को बचा सकती है।"
     ],
-    "check": "HEALTH TIP: health advice. Check every line. Check that free sickle cell testing is available at your local government hospitals.",
-    "used_on": "2026-12-23"
+    "check": "HEALTH TIP: health advice. Check every line. Check that free sickle cell testing is available at your local government hospitals."
   },
   {
     "id": "anemia",
@@ -81,7 +78,6 @@
       "गर्भवती महिलाएँ और किशोरियाँ आयरन की गोली अस्पताल या आँगनवाड़ी से लें।",
       "खाने के साथ चाय न पिएँ, एक घंटा रुकें।"
     ],
-    "used_on": "2026-12-25",
     "check": "HEALTH TIP: health advice. Check every line."
   },
   {
@@ -124,6 +120,34 @@
       "खून आना, सूजन, तेज़ सिरदर्द या धुंधला दिखे तो तुरंत अस्पताल।"
     ],
     "used_on": "2027-01-01",
+    "check": "HEALTH TIP: health advice. Check every line."
+  },
+  {
+    "id": "nimonia-bachche",
+    "category": "sehat",
+    "approved": true,
+    "title": "बच्चों में निमोनिया पहचानें",
+    "items": [
+      "साँस बहुत तेज़ चलना।",
+      "साँस लेते समय पसलियाँ अंदर धँसना।",
+      "दूध या पानी न पी पाना।",
+      "बहुत सुस्त रहना या झटके आना।",
+      "इनमें से कुछ भी दिखे तो तुरंत अस्पताल ले जाएँ।"
+    ],
+    "check": "HEALTH TIP: health advice. Check every line."
+  },
+  {
+    "id": "saanp-kate",
+    "category": "sehat",
+    "approved": true,
+    "title": "साँप काटने पर क्या करें",
+    "items": [
+      "घबराएँ नहीं, मरीज़ को हिलने-डुलने न दें।",
+      "काटे हुए हाथ या पैर को सीधा और स्थिर रखें।",
+      "अँगूठी, कड़ा, घड़ी तुरंत उतार दें।",
+      "घाव न काटें, न चूसें, कसकर पट्टी न बाँधें।",
+      "108 पर कॉल करें, सीधे अस्पताल जाएँ। झाड़-फूँक में समय न गँवाएँ।"
+    ],
     "check": "HEALTH TIP: health advice. Check every line."
   }
 ]

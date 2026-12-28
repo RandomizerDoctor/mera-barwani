@@ -7,7 +7,9 @@ import re
 HASHTAGS = {"mandi": "#मंडी_भाव #बड़वानी #Barwani #किसान", "mausam": "#मौसम #बड़वानी #Barwani",
             "itihas": "#इतिहास #बड़वानी #Barwani #निमाड़", "sehat": "#सेहत #डॉक्टर_की_सलाह #बड़वानी",
             "jagah": "#घूमने_की_जगह #बड़वानी #Barwani #MPTourism", "tyohar": "#त्योहार #बड़वानी #Barwani",
-            "quiz": "#बड़वानी_GK #Barwani #क्विज़", "jankari": "#काम_की_बात #बड़वानी #Barwani"}
+            "quiz": "#बड़वानी_GK #Barwani #क्विज़", "jankari": "#काम_की_बात #बड़वानी #Barwani",
+            "sach": "#सच_या_झूठ #सेहत #बड़वानी", "yojana": "#सरकारी_योजना #काम_की_बात #बड़वानी",
+            "aankde": "#बड़वानी_आँकड़े #Barwani", "poll": "#आप_बताओ #बड़वानी #Barwani"}
 
 # added to every post so people around Barwani find the page
 LOCAL_TAGS = ["#बड़वानी", "#Barwani", "#BarwaniMP", "#निमाड़", "#Nimar", "#Sendhwa", "#MadhyaPradesh"]
@@ -73,7 +75,9 @@ def caption(post, model):
         cap = plain_caption(post)
     if post.get("answer"):  # the answer sits below the fold of the caption
         cap += f"\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: {post['answer']}"
-    if post["category"] == "sehat":
+    if post["category"] == "poll":
+        cap += "\n\nअपना जवाब कमेंट में लिखें। दोस्तों को टैग करें!"
+    if post["category"] in ("sehat", "sach"):
         sig = f"\n\n{post['signature']}" if post.get("signature") else "\n"
         cap += f"{sig}\nयह सामान्य जानकारी है। तबीयत ज़्यादा खराब हो तो नज़दीकी अस्पताल जाएँ।"
     credit = f"\n\nस्रोत: {post['source']}" if post.get("source") else ""

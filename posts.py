@@ -13,7 +13,8 @@ HI_MONTHS = ["जनवरी", "फरवरी", "मार्च", "अप्
 WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 TAGS = {"mandi": "आज का मंडी भाव", "mausam": "हफ्ते का मौसम", "itihas": "बड़वानी का इतिहास",
         "sehat": "डॉक्टर की सलाह", "jagah": "बड़वानी की जगहें", "tyohar": "त्योहार और मेले",
-        "quiz": "बड़वानी GK", "jankari": "काम की जानकारी"}
+        "quiz": "बड़वानी GK", "jankari": "काम की जानकारी", "sach": "सच या झूठ?",
+        "yojana": "योजना 1 मिनट में", "aankde": "बड़वानी आँकड़ों में", "poll": "आप बताओ"}
 CROP_PRIORITY = ["कपास", "गेहूं", "सोयाबीन", "मक्का", "चना", "प्याज", "हरी मिर्च", "टमाटर", "मटर"]
 BANK_DIR = os.path.join(os.path.dirname(__file__), "bank")
 
@@ -81,7 +82,7 @@ def weather_post(cfg, day):
 
 def bank_post(item, cfg, day):
     post = {"category": item["category"], "layout": item.get("layout", "bullets"),
-            "tag": TAGS[item["category"]], "title": item["title"], "subtitle": item.get("subtitle"),
+            "tag": TAGS[item["category"]], "title": item.get("title", ""), "subtitle": item.get("subtitle"),
             "items": item.get("items", []), "closing": item.get("closing"), "source": item.get("source"),
             "date_label": item.get("date_label") or hi_date(day), "bank_id": item["id"],
             "answer": item.get("answer"), "question": item.get("question"), "rows": item.get("rows"),
@@ -89,6 +90,12 @@ def bank_post(item, cfg, day):
     if item["category"] == "quiz":
         post["layout"] = "quiz"
         post["title"] = item.get("title") or "आज का सवाल"
+    if item["category"] == "poll":
+        post["layout"] = "quiz"
+        post["title"] = item.get("title") or "आप बताओ"
+        post["closing"] = item.get("closing") or "कमेंट में A, B, C या D लिखें!"
+    if item["category"] == "aankde":
+        post["layout"] = "table"
     if item["category"] == "sehat":
         if cfg.get("doctor_signature"):
             post["signature"] = cfg["doctor_signature"]
@@ -124,7 +131,7 @@ def pick(cfg, day):
 # ---------- weekly plan: 3 to 4 posts a day, one approval per week ----------
 SLOTS = {  # slot: (IST time shown to him, what goes there)
     "weather": "8:00 AM", "subah": "9:30 AM", "dopahar": "1:00 PM", "shaam": "6:30 PM"}
-MORNING_CATS = ["jagah", "itihas", "jankari", "tyohar"]
+MORNING_CATS = ["jagah", "itihas", "jankari", "tyohar", "yojana", "aankde"]
 
 
 def _free(bank, cats):
@@ -137,7 +144,7 @@ def plan_week(cfg, monday):
     Bank items are reserved here; data cards are built live on the day."""
     bank = load_bank()
     taken, entries = set(), []
-    cycle = ["jagah", "jankari", "itihas", "jagah", "jankari", "itihas", "jagah", "tyohar"]
+    cycle = ["jagah", "yojana", "itihas", "aankde", "jankari", "jagah", "yojana", "itihas", "tyohar", "aankde"]
     turn = (monday.toordinal() // 7) % len(cycle)  # so each week starts at a different point
 
     def take(cats):
@@ -168,13 +175,15 @@ def plan_week(cfg, monday):
         if item:
             taken.add(item["id"])
             entries.append((day, "subah", "bank", item))
-        item = take(["sehat"] if wd in (0, 2, 4) else ["quiz"])
+        # 1 PM: health tip Mon/Wed/Fri, myth-or-fact Tue, poll Sat, quiz Thu/Sun (quiz if one runs out)
+        want = {0: "sehat", 1: "sach", 2: "sehat", 3: "quiz", 4: "sehat", 5: "poll", 6: "quiz"}[wd]
+        item = take([want]) or (take(["quiz"]) if want in ("sach", "poll") else None)
         if item:
             entries.append((day, "dopahar", "bank", item))
         if wd < 6:
             entries.append((day, "shaam", "mandi", None))
         else:
-            item = morning()
+            item = take(["poll"]) or morning()
             if item:
                 entries.append((day, "shaam", "bank", item))
     return entries
@@ -182,4 +191,4 @@ def plan_week(cfg, monday):
 
 def bank_left():
     bank = load_bank()
-    return {c: len(_free(bank, [c])) for c in MORNING_CATS + ["sehat", "quiz"]}
+    return {c: len(_free(bank, [c])) for c in MORNING_CATS + ["sehat", "quiz", "sach", "poll"]}

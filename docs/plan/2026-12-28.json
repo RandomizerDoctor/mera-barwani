@@ -209,6 +209,18 @@
   },
   {
     "date": "2027-01-03",
+    "slot": "subah",
+    "time": "9:30 AM",
+    "kind": "bank",
+    "category": "aankde",
+    "bank_id": "a-aabadi",
+    "title": "बड़वानी आँकड़ों में: बड़वानी की आबादी",
+    "caption": "बड़वानी की आबादी\nजनगणना 2011\nकुल आबादी: 13,85,881\nपुरुष: 6,99,340\nमहिलाएँ: 6,86,541\n1,000 पुरुषों पर महिलाएँ: 982\nसाक्षरता: 49.08%\nशहरों में रहते हैं: 14.72%\nप्रति वर्ग किमी: 255 लोग\n\nस्रोत: जनगणना 2011 (census2011.co.in)\n\n#बड़वानी_आँकड़े #Barwani #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2027-01-03-subah.jpg"
+  },
+  {
+    "date": "2027-01-03",
     "slot": "dopahar",
     "time": "1:00 PM",
     "kind": "bank",
@@ -218,5 +230,17 @@
     "caption": "आज का सवाल\nबड़वानी ज़िले के दक्षिण में कौन सी पर्वत श्रृंखला है?\nA) अरावली\nB) सतपुड़ा\nC) विंध्याचल\nD) नीलगिरी\n\nजवाब कमेंट में लिखें, फिर नीचे देखें\n.\n.\n.\nसही जवाब: B) सतपुड़ा\n\n#बड़वानी_GK #Barwani #क्विज़ #बड़वानी #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
     "check": null,
     "image_path": "plan/2026-12-28/2027-01-03-dopahar.jpg"
+  },
+  {
+    "date": "2027-01-03",
+    "slot": "shaam",
+    "time": "6:30 PM",
+    "kind": "bank",
+    "category": "poll",
+    "bank_id": "p-jagah",
+    "title": "आप बताओ: बड़वानी में घूमने की सबसे अच्छी जगह कौन सी?",
+    "caption": "आप बताओ\nबड़वानी में घूमने की सबसे अच्छी जगह कौन सी?\nA) नर्मदा घाट\nB) बावनगजा\nC) नागलवाड़ी\nD) सेंधवा किला\n\nअपना जवाब कमेंट में लिखें। दोस्तों को टैग करें!\n\n#आप_बताओ #बड़वानी #Barwani #BarwaniMP #निमाड़ #Nimar #Sendhwa #MadhyaPradesh",
+    "check": null,
+    "image_path": "plan/2026-12-28/2027-01-03-shaam.jpg"
   }
 ]
